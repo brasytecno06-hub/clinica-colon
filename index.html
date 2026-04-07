@@ -1,0 +1,2904 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Clínica Colón</title>
+<meta name="theme-color" content="#111111">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Clínica Colón">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --pink-deep: #2e7d4f;
+  --pink-mid: #4a9e6b;
+  --pink-soft: #c8ddd0;
+  --pink-light: #e8f2ec;
+  --pink-pale: #f2f7f4;
+  --rose-dark: #1a5c38;
+  --blue: #1e4d8c;
+  --blue-soft: #dde8f7;
+  --blue-mid: #7a9fcc;
+  --green: #1e6b40;
+  --green-soft: #d4eadc;
+  --red: #c0392b;
+  --red-soft: #fdecea;
+  --amber: #b07d12;
+  --amber-soft: #fdf3dc;
+  --text-dark: #111111;
+  --text-mid: #333333;
+  --text-light: #666666;
+  --shadow: 0 4px 20px rgba(0,0,0,0.18);
+  --shadow-lg: 0 8px 40px rgba(0,0,0,0.28);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Lato', sans-serif; background: #1a1a1a; min-height: 100vh; color: var(--text-dark); }
+
+/* Login eliminado */
+
+/* ══ APP ══ */
+#app { display: none; background: #f0f2f0; min-height: 100vh; }
+
+/* ══ TOP NAV — desktop ══ */
+.top-nav { background: #111; padding: 0 20px; display: flex; align-items: flex-end; gap: 3px; box-shadow: 0 4px 20px rgba(0,0,0,0.5); flex-wrap: wrap; border-bottom: 2px solid #1a5c38; }
+.top-nav-brand { color: white; padding: 12px 0 8px; margin-right: auto; }
+.top-nav-brand h1 { font-family: 'Playfair Display', serif; font-size: 1.2rem; letter-spacing: 1px; color: #fff; }
+.top-nav-brand p { font-size: 0.62rem; color: #aaa; margin-top: 2px; }
+.nav-tab { padding: 10px 14px; border: none; background: rgba(255,255,255,0.06); color: rgba(255,255,255,0.7); font-family: 'Lato', sans-serif; font-size: 0.75rem; font-weight: 700; border-radius: 10px 10px 0 0; cursor: pointer; transition: all 0.2s; white-space: nowrap; }
+.nav-tab:hover { background: rgba(255,255,255,0.13); color: white; }
+.nav-tab.active { background: #f0f2f0; color: #111; }
+.btn-logout { padding: 7px 13px; border: 1px solid #333; background: transparent; color: #888; font-family: 'Lato', sans-serif; font-size: 0.73rem; font-weight: 700; border-radius: 8px; cursor: pointer; margin-bottom: 8px; transition: all 0.2s; }
+.btn-logout:hover { background: #c0392b; color: white; border-color: #c0392b; }
+
+/* ══ BOTTOM NAV — mobile only ══ */
+.bottom-nav { display: none; position: fixed; bottom: 0; left: 0; right: 0; z-index: 150; background: #111; border-top: 2px solid #1a5c38; padding: 0; padding-bottom: env(safe-area-inset-bottom); box-shadow: 0 -4px 20px rgba(0,0,0,0.4); }
+.bottom-nav-inner { display: flex; }
+.bottom-tab { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 8px 4px 6px; border: none; background: transparent; color: rgba(255,255,255,0.5); font-family: 'Lato', sans-serif; font-size: 0.58rem; font-weight: 700; cursor: pointer; transition: all 0.2s; gap: 3px; letter-spacing: 0.2px; -webkit-tap-highlight-color: transparent; }
+.bottom-tab .btab-icon { font-size: 1.3rem; line-height: 1; }
+.bottom-tab.active { color: #4adf8f; }
+.bottom-tab.active .btab-icon { filter: drop-shadow(0 0 4px rgba(74,223,143,0.6)); }
+
+/* ══ PAGES ══ */
+.page { display: none; max-width: 1100px; margin: 0 auto; padding: 22px 14px 22px; }
+.page.active { display: block; }
+
+/* ══ CARDS ══ */
+.card { background: white; border-radius: 18px; padding: 18px; box-shadow: var(--shadow); border: 1px solid #ddd; margin-bottom: 16px; }
+
+/* ══ SECTION BLOCKS ══ */
+.section-block { background: var(--pink-pale); border: 1px solid var(--pink-soft); border-radius: 13px; padding: 13px 14px; margin-top: 12px; }
+.section-block-title { font-size: 0.7rem; font-weight: 700; color: var(--rose-dark); text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 10px; display: flex; align-items: center; gap: 6px; }
+.section-block.blue-block { background: var(--blue-soft); border-color: #b0c8e8; }
+.section-block.blue-block .section-block-title { color: var(--blue); }
+.section-block.green-block { background: var(--green-soft); border-color: #a0ccb4; }
+.section-block.green-block .section-block-title { color: var(--green); }
+
+/* ══ TITLES ══ */
+.stitle { font-family: 'Playfair Display', serif; font-size: 1rem; color: #111; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+.stitle::after { content: ''; flex: 1; height: 1px; background: linear-gradient(to right, #aaa, transparent); }
+.stitle.blue { color: var(--blue); }
+.stitle.blue::after { background: linear-gradient(to right, #7a9fcc, transparent); }
+.stitle.green { color: var(--green); }
+.stitle.green::after { background: linear-gradient(to right, #4a9e6b, transparent); }
+
+/* ══ FORM ══ */
+label { display: block; font-size: 0.7rem; font-weight: 700; color: var(--text-mid); text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 4px; margin-top: 11px; }
+label:first-of-type { margin-top: 0; }
+input[type=text], input[type=tel], input[type=date], select, textarea {
+  width: 100%; padding: 11px 13px; border: 1.5px solid #ccc; border-radius: 11px;
+  font-family: 'Lato', sans-serif; font-size: 1rem; color: var(--text-dark);
+  background: #fafafa; transition: border-color 0.2s, box-shadow 0.2s; outline: none;
+  -webkit-appearance: none; appearance: none;
+}
+textarea { resize: vertical; min-height: 70px; }
+input:focus, select:focus, textarea:focus { border-color: #1a5c38; box-shadow: 0 0 0 3px rgba(30,92,56,0.12); background: white; }
+
+/* ══ BUTTONS ══ */
+.btn { padding: 10px 16px; border: none; border-radius: 11px; font-family: 'Lato', sans-serif; font-weight: 700; font-size: 0.85rem; cursor: pointer; transition: transform 0.15s, box-shadow 0.15s; -webkit-tap-highlight-color: transparent; }
+.btn-primary { background: linear-gradient(135deg, #2e7d4f, #1a5c38); color: white; box-shadow: 0 4px 14px rgba(30,92,56,0.35); width: 100%; margin-top: 14px; padding: 14px; font-size: 1rem; }
+.btn-primary:active { transform: scale(0.98); }
+.btn-blue { background: linear-gradient(135deg, #1e4d8c, #163a6b); color: white; box-shadow: 0 4px 14px rgba(30,77,140,0.35); width: 100%; margin-top: 14px; padding: 14px; font-size: 1rem; }
+.btn-blue:active { transform: scale(0.98); }
+.btn-green { background: linear-gradient(135deg, #2e7d4f, #1a5c38); color: white; box-shadow: 0 4px 14px rgba(30,107,64,0.35); width: 100%; margin-top: 14px; padding: 14px; font-size: 1rem; }
+.btn-green:active { transform: scale(0.98); }
+.btn-sm { padding: 7px 12px; font-size: 0.78rem; margin: 0; width: auto; min-height: 36px; }
+.btn-edit { background: #e8ece9; color: #1a5c38; border: 1px solid #b0ccb8; }
+.btn-danger { background: #fdf0f0; color: #c0392b; border: 1px solid #e8b0b0; }
+.btn-outline { background: white; color: #111; border: 1.5px solid #bbb; }
+.btn-cancel { background: #f0f0f0; color: #555; border: 1px solid #ccc; flex: 1; }
+
+/* ══ AUTOCOMPLETE ══ */
+.autocomplete-wrap { position: relative; }
+.autocomplete-list { display: none; position: absolute; top: 100%; left: 0; right: 0; background: white; border: 1.5px solid #aaa; border-radius: 12px; z-index: 100; max-height: 220px; overflow-y: auto; box-shadow: var(--shadow-lg); margin-top: 3px; }
+.autocomplete-list.open { display: block; }
+.autocomplete-item { padding: 12px 14px; cursor: pointer; font-size: 0.9rem; border-bottom: 1px solid #eee; display: flex; align-items: center; gap: 8px; -webkit-tap-highlight-color: transparent; }
+.autocomplete-item:last-child { border-bottom: none; }
+.autocomplete-item:active { background: #f0f0f0; }
+.autocomplete-item .ac-name { font-weight: 700; color: #111; }
+.autocomplete-item .ac-sub { font-size: 0.75rem; color: #888; }
+
+/* ══ TIPO CITA ══ */
+.tipo-tabs { display: flex; gap: 6px; margin-top: 4px; }
+.tipo-tab { flex: 1; padding: 10px 6px; border-radius: 11px; border: 1.5px solid #7a9fcc; background: white; color: var(--blue); font-size: 0.8rem; font-weight: 700; cursor: pointer; text-align: center; transition: all 0.18s; font-family: 'Lato', sans-serif; min-height: 42px; }
+.tipo-tab.active { background: linear-gradient(135deg, #1e4d8c, #163a6b); color: white; border-color: transparent; box-shadow: 0 3px 10px rgba(30,77,140,0.3); }
+
+/* ══ BADGES ══ */
+.attend-badge { display: inline-flex; align-items: center; gap: 3px; padding: 3px 9px; border-radius: 20px; font-size: 0.72rem; font-weight: 700; }
+.badge-asistio { background: var(--green-soft); color: var(--green); }
+.badge-no { background: var(--red-soft); color: var(--red); }
+.badge-pend { background: #f0f0f0; color: #888; }
+.badge-tipo { padding: 3px 9px; border-radius: 20px; font-size: 0.7rem; font-weight: 700; }
+.badge-primera { background: #dde8f7; color: #1e4d8c; }
+.badge-revision { background: var(--amber-soft); color: var(--amber); }
+.badge-alta { background: var(--green-soft); color: var(--green); }
+
+.info-pill { display: inline-flex; align-items: center; gap: 4px; background: var(--blue-soft); border: 1px solid #b0c8e8; border-radius: 8px; padding: 4px 9px; font-size: 0.73rem; color: var(--blue); font-weight: 700; margin: 2px; }
+.info-pill.amber { background: var(--amber-soft); border-color: #e0c070; color: var(--amber); }
+.info-pill.green { background: var(--green-soft); border-color: #90c4a8; color: var(--green); }
+.info-pill.pink { background: #eee; border-color: #ccc; color: #333; }
+
+/* ══ HISTORIAL CARDS ══ */
+.hist-patient-grid { display: flex; flex-direction: column; gap: 12px; }
+.hist-patient-card { background: white; border-radius: 16px; border: 1.5px solid #ddd; box-shadow: var(--shadow); overflow: hidden; }
+.hist-patient-header { display: flex; align-items: center; gap: 11px; padding: 14px 16px; background: linear-gradient(135deg, #f5f5f5, #eeeeee); border-bottom: 1px solid #ddd; cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent; }
+.hist-patient-avatar { width: 44px; height: 44px; border-radius: 50%; background: linear-gradient(135deg, #2e7d4f, #111); display: flex; align-items: center; justify-content: center; font-size: 0.95rem; color: white; font-family: 'Playfair Display', serif; font-weight: 700; flex-shrink: 0; }
+.hist-patient-name { font-family: 'Playfair Display', serif; font-size: 0.95rem; color: #111; font-weight: 600; }
+.hist-patient-meta { font-size: 0.73rem; color: #888; margin-top: 2px; }
+.hist-chevron { font-size: 0.72rem; color: #aaa; margin-left: auto; transition: transform 0.2s; flex-shrink: 0; }
+.hist-patient-body { display: none; padding: 14px 16px; }
+.hist-patient-body.open { display: block; }
+
+/* ══ STATS ══ */
+.stats-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px,1fr)); gap: 10px; margin-bottom: 16px; }
+.stat-card { background: white; border-radius: 14px; padding: 14px 16px; box-shadow: var(--shadow); border: 1px solid #ddd; }
+.stat-num { font-family: 'Playfair Display', serif; font-size: 1.8rem; color: #111; line-height: 1; }
+.stat-label { font-size: 0.7rem; color: #888; margin-top: 3px; text-transform: uppercase; letter-spacing: 0.4px; }
+
+/* ══ SCHEDULE ══ */
+.schedule-grid { display: flex; flex-direction: column; gap: 5px; }
+.time-slot { display: grid; grid-template-columns: 50px 1fr; gap: 7px; align-items: start; }
+.time-label { font-size: 0.66rem; font-weight: 700; color: #888; padding-top: 14px; text-align: right; }
+.slot-box { border: 1.5px dashed #ccc; border-radius: 11px; padding: 9px 12px; min-height: 48px; background: #fafafa; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.slot-box:active { background: #f0f0f0; }
+.slot-empty-hint { font-size: 0.71rem; color: #aaa; padding-top: 4px; }
+.slot-name { font-weight: 700; color: #111; font-size: 0.88rem; }
+.slot-name.blue { color: var(--blue); }
+.slot-sub { font-size: 0.73rem; color: #555; margin-top: 2px; }
+.slot-actions { display: flex; gap: 5px; margin-top: 7px; flex-wrap: wrap; align-items: center; }
+.attend-btn { padding: 5px 11px; border-radius: 20px; font-size: 0.7rem; font-weight: 700; cursor: pointer; border: 1.5px solid transparent; transition: all 0.15s; font-family: 'Lato', sans-serif; min-height: 30px; }
+.attend-btn.asistio { background: var(--green-soft); color: var(--green); border-color: var(--green); }
+.attend-btn.no-asistio { background: var(--red-soft); color: var(--red); border-color: var(--red); }
+.attend-btn.inactive { background: #f0f0f0; color: #aaa; border-color: #ddd; }
+
+.day-tabs { display: flex; gap: 4px; flex-wrap: wrap; margin-bottom: 16px; }
+.day-tab { padding: 6px 12px; border-radius: 20px; border: 1.5px solid #bbb; background: white; color: #555; font-size: 0.75rem; font-weight: 700; cursor: pointer; transition: all 0.2s; font-family: 'Lato', sans-serif; min-height: 34px; -webkit-tap-highlight-color: transparent; }
+.day-tab.active { background: #111; color: white; border-color: transparent; }
+.day-tab.weekend { opacity: 0.4; cursor: not-allowed; }
+.day-tab.festivo { opacity: 0.45; cursor: not-allowed; background: #fff0e8; border-color: #e0a080; color: #a05020; }
+.day-tab.festivo.active { background: #e08040; color: white; border-color: transparent; }
+.festivo-chip { display: flex; align-items: center; justify-content: space-between; background: #fff5ee; border: 1px solid #e8c8a8; border-radius: 10px; padding: 8px 12px; font-size: 0.81rem; margin-bottom: 5px; gap: 6px; }
+.festivo-chip .fc-date { font-weight: 700; color: #8a4000; min-width: 80px; white-space: nowrap; }
+.festivo-chip .fc-name { flex: 1; color: #444; font-size: 0.78rem; }
+.holiday-banner { background: linear-gradient(135deg, #fff3e8, #ffe8d0); border: 1.5px solid #e0a060; border-radius: 11px; padding: 10px 14px; font-size: 0.78rem; color: #7a3a00; font-weight: 700; margin-bottom: 10px; display: none; }
+.holiday-banner.show { display: block; }
+.date-nav { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
+.date-nav input[type=date] { flex: 1; min-width: 130px; }
+.date-badge { background: #e8e8e8; color: #333; border-radius: 9px; padding: 7px 12px; font-size: 0.78rem; font-weight: 700; white-space: nowrap; }
+.date-badge.blue { background: var(--blue-soft); color: var(--blue); }
+.date-badge.green { background: var(--green-soft); color: var(--green); }
+
+/* ══ TABLE ══ */
+table { width: 100%; border-collapse: collapse; font-size: 0.82rem; min-width: 480px; }
+th { background: #f0f0f0; color: #333; font-weight: 700; padding: 9px 10px; text-align: left; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.4px; white-space: nowrap; }
+th.blue-th { background: var(--blue-soft); color: var(--blue); }
+th.green-th { background: var(--green-soft); color: var(--green); }
+td { padding: 9px 10px; border-bottom: 1px solid #eee; vertical-align: middle; white-space: nowrap; }
+tr:last-child td { border-bottom: none; }
+.table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: 10px; border: 1px solid #eee; }
+.table-scroll::-webkit-scrollbar { height: 4px; }
+.table-scroll::-webkit-scrollbar-track { background: #f0f0f0; border-radius: 10px; }
+.table-scroll::-webkit-scrollbar-thumb { background: #bbb; border-radius: 10px; }
+
+/* ══ MODAL ══ */
+.modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.6); backdrop-filter: blur(5px); z-index: 200; align-items: flex-end; justify-content: center; }
+.modal-overlay.open { display: flex; }
+.modal { background: white; border-radius: 22px 22px 0 0; padding: 24px 20px; width: 100%; max-width: 600px; box-shadow: 0 -8px 40px rgba(0,0,0,0.3); animation: slideUp 0.25s ease; max-height: 90vh; overflow-y: auto; }
+@keyframes slideUp { from { transform: translateY(40px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+.modal-title { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: #111; margin-bottom: 14px; }
+.modal-title.blue { color: var(--blue); }
+.modal-title.green { color: var(--green); }
+.modal-actions { display: flex; gap: 8px; margin-top: 16px; }
+
+/* ══ FILTERS ══ */
+.hist-filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+.hist-filters input, .hist-filters select { flex: 1; min-width: 120px; margin: 0; }
+
+/* ══ CHIP ══ */
+.chip-list { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; max-height: 200px; overflow-y: auto; }
+.chip { display: flex; align-items: center; justify-content: space-between; background: #f5f5f5; border: 1px solid #ddd; border-radius: 11px; padding: 9px 13px; font-size: 0.83rem; }
+.chip-actions { display: flex; gap: 4px; }
+
+/* ══ DIA PILL ══ */
+.dia-pill { display:inline-flex; align-items:center; gap:5px; cursor:pointer; user-select:none; }
+.dia-pill input[type=checkbox] { display:none; }
+.dia-pill span { display:inline-block; padding:8px 13px; border-radius:20px; border:1.5px solid #a0ccb4; background:white; color:#1a5c38; font-family:'Lato',sans-serif; font-size:0.78rem; font-weight:700; transition:all 0.18s; min-height:36px; display:flex; align-items:center; }
+.dia-pill input:checked + span { background:linear-gradient(135deg,#2e7d4f,#1a5c38); color:white; border-color:transparent; box-shadow:0 3px 10px rgba(30,92,56,0.3); }
+.dia-pill input:disabled + span { opacity:0.4; cursor:not-allowed; }
+.dia-pill-warn span { border-color:#e0a060; color:#8a4000; background:#fff8f0; }
+.dia-pill-warn input:checked + span { background:linear-gradient(135deg,#c87030,#8a4000); color:white; border-color:transparent; box-shadow:0 3px 10px rgba(180,80,0,0.3); }
+
+.success-banner { background: linear-gradient(135deg, var(--green-soft), #c0e8d0); border: 1.5px solid #80b898; border-radius: 14px; padding: 14px 18px; margin-top: 14px; display: none; }
+.success-banner.show { display: block; }
+
+/* ══ SESSION MILESTONES ══ */
+.session-num { display:inline-block; background:#222; color:#aaa; border-radius:6px; padding:2px 7px; font-size:0.7rem; font-weight:700; margin-right:4px; }
+.session-milestone { background:#3a2e00; color:#f0c040; border:1px solid #8a6a00; border-radius:8px; padding:3px 9px; font-size:0.7rem; font-weight:700; display:inline-flex; align-items:center; gap:4px; }
+.slot-milestone-banner { background:linear-gradient(135deg,#2a2000,#3a2e00); border:1.5px solid #8a6a00; border-radius:10px; padding:6px 10px; margin-top:5px; font-size:0.72rem; color:#f0c040; font-weight:700; display:flex; align-items:center; gap:6px; }
+.slot-fisio-wrap { flex:1;min-width:0;border-radius:10px;padding:8px 10px; }
+.slot-fisio-normal { background:linear-gradient(135deg,rgba(212,234,221,0.9),rgba(180,220,200,0.7));border:1.5px solid #90cfb0; }
+.slot-fisio-hito { background:linear-gradient(135deg,#2a2200,#3a3000);border:2px solid #c8a000; }
+.two-col { display: grid; grid-template-columns: 340px 1fr; gap: 20px; }
+
+/* ══ SCROLLBAR ══ */
+::-webkit-scrollbar { width: 4px; } ::-webkit-scrollbar-track { background: #eee; } ::-webkit-scrollbar-thumb { background: #999; border-radius: 10px; }
+
+/* ══════════════════════════════
+   MOBILE — max-width 768px
+══════════════════════════════ */
+@media (max-width: 768px) {
+
+  /* Ocultar top-nav, mostrar bottom-nav */
+  .top-nav { display: none; }
+  .bottom-nav { display: block; }
+
+  /* Cabecera compacta fija */
+  .mobile-header { display: flex !important; }
+
+  /* Páginas con padding inferior para no quedar tapadas por bottom-nav */
+  .page { padding: 12px 12px 90px; }
+
+  /* Cards más compactas */
+  .card { border-radius: 14px; padding: 14px 13px; margin-bottom: 12px; }
+  .section-block { padding: 11px 12px; }
+
+  /* Columna única siempre */
+  .two-col { grid-template-columns: 1fr !important; gap: 12px; }
+
+  /* Planificador: una columna */
+  #page-planificador > div > div[style*="grid-template-columns"] { display: block !important; }
+  #page-planificador > div > div[style*="grid-template-columns"] > div { margin-bottom: 12px; }
+
+  /* Inputs y botones más táctiles */
+  input[type=text], input[type=tel], input[type=date], select, textarea { font-size: 16px; padding: 12px 13px; }
+  .btn-primary, .btn-blue, .btn-green { padding: 15px; font-size: 1rem; }
+  .btn-sm { padding: 8px 13px; font-size: 0.8rem; min-height: 38px; }
+
+  /* Tipo cita tabs más altos */
+  .tipo-tab { padding: 12px 6px; font-size: 0.78rem; min-height: 46px; }
+
+  /* Dia pills más grandes */
+  .dia-pill span { padding: 9px 12px; font-size: 0.8rem; }
+
+  /* Stats 2 columnas */
+  .stats-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
+
+  /* Autocomplete más alto para dedos */
+  .autocomplete-item { padding: 14px 14px; font-size: 0.95rem; }
+
+  /* Modal desde abajo */
+  .modal { border-radius: 20px 20px 0 0; padding: 22px 16px 30px; }
+
+  /* Historial más legible */
+  .hist-patient-header { padding: 14px; }
+
+  /* Festivos: texto más pequeño */
+  .festivo-chip { font-size: 0.76rem; padding: 7px 10px; }
+  .festivo-chip .fc-date { min-width: 70px; font-size: 0.73rem; }
+
+  /* Ocultar scrollbars en mobile */
+  ::-webkit-scrollbar { width: 0; height: 0; }
+
+  /* Sub-tabs del planificador: scroll horizontal */
+  #page-planificador > div:first-child { overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 2px; }
+
+  /* ── Calendarios optimizados para móvil (9:16) ── */
+  /* Planificador nuevo: calendario más compacto */
+  #plan-calendar div[style*="grid-template-columns:repeat(7"] ,
+  #plan-calendar > div { font-size: 0.6rem !important; }
+  /* Celdas del calendario planificador más pequeñas */
+  #plan-calendar [style*="aspect-ratio:1/1.15"] {
+    aspect-ratio: 1/1 !important;
+    padding: 2px !important;
+  }
+  #plan-calendar [style*="aspect-ratio:1/1.1"] {
+    aspect-ratio: 1/1 !important;
+    padding: 2px !important;
+  }
+  /* Números de día más pequeños en calendario planificador */
+  #plan-calendar [style*="font-size:0.75rem"] { font-size: 0.65rem !important; }
+  #plan-calendar [style*="font-size:0.52rem"] { font-size: 0.46rem !important; }
+  /* Calendario sesiones programadas: más compacto */
+  #planses-calendario-wrap [style*="aspect-ratio:1/1.1"] {
+    aspect-ratio: 1/1 !important;
+    padding: 2px !important;
+  }
+  #planses-calendario-wrap [style*="font-size:0.72rem"] { font-size: 0.62rem !important; }
+  /* Navegación mes más compacta */
+  #plan-mes-label { font-size: 0.95rem !important; }
+  .page { padding: 10px 8px 80px !important; }
+}
+
+/* ── Calendario ultra-compacto solo en móvil portrait (9:16) ── */
+@media (max-width: 480px) and (max-aspect-ratio: 9/16) {
+  #plan-calendar [style*="aspect-ratio"] {
+    aspect-ratio: 1/1 !important;
+    padding: 1px !important;
+  }
+  #planses-calendario-wrap [style*="aspect-ratio"] {
+    aspect-ratio: 1/1 !important;
+    padding: 1px !important;
+  }
+  #plan-mes-label { font-size: 0.85rem !important; }
+}
+
+/* ══ MOBILE HEADER ══ */
+.mobile-header { display: none; background: #111; border-bottom: 2px solid #1a5c38; padding: 14px 16px; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 100; }
+.mobile-header h1 { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: white; letter-spacing: 1px; }
+.mobile-header .mh-logout { padding: 6px 12px; border: 1px solid #444; background: transparent; color: #aaa; font-family: 'Lato', sans-serif; font-size: 0.72rem; font-weight: 700; border-radius: 8px; cursor: pointer; }
+
+@media (max-width: 768px) {
+  .mobile-header { display: flex; }
+  #app { padding-top: 0; }
+}
+</style>
+</head>
+<body>
+
+<!-- APP -->
+<div id="app" style="display:block;">
+
+<!-- NAV -->
+<div class="top-nav">
+  <div class="top-nav-brand">
+    <h1>CLÍNICA COLÓN</h1>
+    <p>Calle Colón de Larreategui, 26 – Planta 4C · Tel: 679 478 390 · Bilbao 48009</p>
+  </div>
+  <button class="nav-tab active" onclick="showPage('registro')">👤 Pacientes</button>
+  <button class="nav-tab" onclick="showPage('medica')">🦴 Cita Médica</button>
+  <button class="nav-tab" onclick="showPage('fisio')">💪 Fisioterapia</button>
+  <button class="nav-tab" onclick="showPage('planificador')">📅 Planificador</button>
+  <button class="nav-tab" onclick="showPage('historial')">📋 Historial</button>
+</div>
+
+<!-- MOBILE HEADER -->
+<div class="mobile-header">
+  <h1>CLÍNICA COLÓN</h1>
+  <button class="mh-logout" onclick="doLogout()">⏏ Salir</button>
+</div>
+
+<!-- BOTTOM NAV (mobile) -->
+<div class="bottom-nav">
+  <div class="bottom-nav-inner">
+    <button class="bottom-tab active" id="btab-registro" onclick="showPage('registro')">
+      <span class="btab-icon">👤</span>Pacientes
+    </button>
+    <button class="bottom-tab" id="btab-medica" onclick="showPage('medica')">
+      <span class="btab-icon">🦴</span>Médica
+    </button>
+    <button class="bottom-tab" id="btab-fisio" onclick="showPage('fisio')">
+      <span class="btab-icon">💪</span>Fisio
+    </button>
+    <button class="bottom-tab" id="btab-planificador" onclick="showPage('planificador')">
+      <span class="btab-icon">📅</span>Plan
+    </button>
+    <button class="bottom-tab" id="btab-historial" onclick="showPage('historial')">
+      <span class="btab-icon">📋</span>Historial
+    </button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- PÁGINA 1: REGISTRO DE PACIENTES        -->
+<!-- ═══════════════════════════════════════ -->
+<div class="page active" id="page-registro">
+  <div class="two-col">
+
+    <!-- Formulario registro -->
+    <div>
+      <div class="card">
+        <div class="stitle">👤 Registro de Pacientes</div>
+
+        <div class="section-block">
+          <div class="section-block-title">📋 Datos Personales</div>
+          <label>Nombre Completo</label>
+          <input type="text" id="reg-nombre" placeholder="Ej: María González López">
+          <label>DNI</label>
+          <input type="text" id="reg-dni" placeholder="Ej: 12345678A">
+          <label>Teléfono</label>
+          <input type="tel" id="reg-telefono" placeholder="Ej: 612 345 678">
+        </div>
+
+        <div class="section-block">
+          <div class="section-block-title">🏥 Datos Clínicos</div>
+          <label>Abogado</label>
+          <input type="text" id="reg-abogado" placeholder="Nombre del abogado">
+          <label>Fecha Siniestro</label>
+          <input type="date" id="reg-siniestro">
+        </div>
+
+        <button class="btn btn-primary" onclick="registrarPaciente()">✦ Registrar Paciente</button>
+
+        <div class="success-banner" id="reg-success">
+          <div style="font-weight:700;color:var(--green);margin-bottom:4px;">✅ Paciente registrado correctamente</div>
+          <div style="font-size:0.8rem;color:#2d8c64;" id="reg-success-nombre"></div>
+          <button class="btn btn-blue btn-sm" style="margin-top:10px;width:auto;padding:7px 16px;" onclick="irACitaMedica()">🦴 Agregar cita médica →</button>
+        </div>
+      </div>
+
+      <!-- Profesionales fisio -->
+      <div class="card">
+        <div class="stitle">👩‍⚕️ Profesionales Fisioterapia</div>
+        <div style="display:flex;gap:8px;">
+          <input type="text" id="inp-prof" placeholder="Nombre del profesional">
+          <button class="btn btn-sm btn-edit" onclick="agregarProfesional()">+ Agregar</button>
+        </div>
+        <div class="chip-list" id="lista-profesionales"></div>
+      </div>
+
+      <!-- Días no laborables -->
+      <div class="card">
+        <div class="stitle">🗓️ Días No Laborables</div>
+        <div class="section-block" style="background:#fff8f2;border-color:#e8c8a0;">
+          <div class="section-block-title" style="color:#8a4000;">📌 Festivos precargados (España / País Vasco)</div>
+          <div style="font-size:0.73rem;color:#888;margin-bottom:8px;">Puedes añadir o eliminar cualquier día no laborable. Se aplican en todas las citas y sesiones.</div>
+          <div style="display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
+            <input type="date" id="inp-festivo" style="flex:1;min-width:120px;">
+            <input type="text" id="inp-festivo-nombre" placeholder="Nombre del festivo" style="flex:2;min-width:140px;">
+            <button class="btn btn-sm" style="background:linear-gradient(135deg,#b07d12,#8a5c00);color:white;border:none;" onclick="agregarFestivo()">+ Añadir</button>
+          </div>
+          <div id="lista-festivos" style="max-height:260px;overflow-y:auto;"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Lista de pacientes registrados -->
+    <div class="card">
+      <div class="stitle">🌸 Pacientes Registrados</div>
+      <div style="margin-bottom:12px;">
+        <input type="text" id="buscar-reg" placeholder="Buscar paciente…" oninput="renderListaPacientes()">
+      </div>
+      <div id="lista-pacientes-reg"></div>
+      <div id="lista-pacientes-empty" style="text-align:center;padding:40px;color:var(--text-light);display:none;">
+        <div style="font-size:2rem;margin-bottom:8px;">🌷</div>
+        <div>No hay pacientes registrados aún.</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- PÁGINA 2: CITA MÉDICA (TRAUMATÓLOGO)   -->
+<!-- ═══════════════════════════════════════ -->
+<div class="page" id="page-medica">
+  <div class="two-col">
+
+    <div>
+      <div class="card">
+        <div class="stitle blue">🦴 Cita Médica</div>
+
+        <div class="section-block blue-block">
+          <div class="section-block-title">👤 Paciente</div>
+          <label>Buscar paciente registrado</label>
+          <div class="autocomplete-wrap">
+            <input type="text" id="med-buscar" placeholder="Escribe el nombre…" oninput="acBuscar('med')" autocomplete="off">
+            <div class="autocomplete-list" id="med-ac-list"></div>
+          </div>
+          <div id="med-paciente-info" style="display:none;margin-top:8px;padding:9px 12px;background:rgba(74,127,193,0.1);border-radius:10px;font-size:0.82rem;"></div>
+        </div>
+
+        <div class="section-block blue-block">
+          <div class="section-block-title">📋 Tipo de Cita</div>
+          <div class="tipo-tabs">
+            <button class="tipo-tab active" id="tipo-primera" onclick="setTipo('primera')">1ª Vez</button>
+            <button class="tipo-tab" id="tipo-revision" onclick="setTipo('revision')">Revisión</button>
+            <button class="tipo-tab" id="tipo-alta" onclick="setTipo('alta')">De Alta</button>
+          </div>
+        </div>
+
+        <div class="section-block blue-block">
+          <div class="section-block-title">🗓️ Fecha y Hora</div>
+          <label>Fecha</label>
+          <input type="date" id="med-fecha">
+          <label>Hora</label>
+          <select id="med-hora"></select>
+          <label>Traumatólogo</label>
+          <input type="text" id="med-doctor" placeholder="Ej: Dr. Martínez">
+          <label>Motivo / Observaciones</label>
+          <textarea id="med-notas" placeholder="Motivo de consulta, diagnóstico previo…"></textarea>
+        </div>
+
+        <button class="btn btn-blue" onclick="agregarCitaMedica()">🦴 Agregar Cita Médica</button>
+      </div>
+    </div>
+
+    <!-- Agenda médica del día -->
+    <div class="card">
+      <div class="stitle blue">🦴 Agenda Médica</div>
+      <div class="date-nav">
+        <input type="date" id="med-fecha-nav" onchange="cambiarFechaMed(this.value)">
+        <div class="date-badge blue" id="med-fecha-badge">—</div>
+        <button class="btn btn-sm btn-outline-blue" onclick="irHoyMed()" style="border-color:#a0c0e8;color:var(--blue);">Hoy</button>
+      </div>
+      <div class="day-tabs" id="med-day-tabs"></div>
+      <div class="schedule-grid" id="med-schedule-grid"></div>
+      <div class="holiday-banner" id="med-holiday-banner">🎉 Este día es festivo: <span id="med-holiday-name"></span></div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- PÁGINA 3: CITA FISIOTERAPIA            -->
+<!-- ═══════════════════════════════════════ -->
+<div class="page" id="page-fisio">
+  <div class="two-col">
+
+    <div>
+      <div class="card">
+        <div class="stitle green">💪 Fisioterapia</div>
+
+        <!-- Paso 1: Paciente -->
+        <div class="section-block green-block">
+          <div class="section-block-title">👤 Paso 1 — Paciente</div>
+          <label>Buscar paciente registrado</label>
+          <div class="autocomplete-wrap">
+            <input type="text" id="fisio-buscar" placeholder="Escribe el nombre…" oninput="acBuscar('fisio')" autocomplete="off">
+            <div class="autocomplete-list" id="fisio-ac-list"></div>
+          </div>
+          <div id="fisio-paciente-info" style="display:none;margin-top:8px;padding:9px 12px;background:rgba(76,175,135,0.1);border-radius:10px;font-size:0.82rem;"></div>
+        </div>
+
+        <!-- Paso 2: Sesión -->
+        <div class="section-block green-block">
+          <div class="section-block-title">🗓️ Paso 2 — Sesión</div>
+
+          <label>Fecha</label>
+          <input type="date" id="fisio-fecha" onchange="previewFisio()">
+
+          <label>Hora</label>
+          <select id="fisio-hora"></select>
+
+          <label>Profesional</label>
+          <select id="fisio-profesional"></select>
+
+          <label>Número de sesión</label>
+          <input type="number" id="fisio-sesion-desde" value="1" min="1" max="38"
+            oninput="previewFisio()" style="text-align:center;font-size:1.1rem;font-weight:700;">
+        </div>
+
+        <!-- Botón agregar esta sesión -->
+        <button class="btn btn-green" onclick="agregarUnaSesion()" style="margin-top:10px;">➕ Agregar esta sesión</button>
+
+        <div style="margin-top:12px;">
+          <button class="btn btn-sm" onclick="showPage('planificador')" style="width:100%;background:#f0f7f4;border:1.5px dashed #80b898;color:#1a5c38;padding:10px 14px;font-size:0.82rem;font-weight:700;text-align:left;">
+            📅 Programar varias sesiones → ir al Planificador
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Agenda fisio del día -->
+    <div class="card">
+      <div class="stitle green">💪 Agenda Fisioterapia</div>
+      <div class="date-nav">
+        <input type="date" id="fisio-fecha-nav" onchange="cambiarFechaFisio(this.value)">
+        <div class="date-badge green" id="fisio-fecha-badge">—</div>
+        <button class="btn btn-sm" style="border:1.5px solid #90cfb0;color:var(--green);background:white;" onclick="irHoyFisio()">Hoy</button>
+      </div>
+      <div class="day-tabs" id="fisio-day-tabs"></div>
+      <div class="schedule-grid" id="fisio-schedule-grid"></div>
+      <div class="holiday-banner" id="fisio-holiday-banner">🎉 Este día es festivo: <span id="fisio-holiday-name"></span></div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- PÁGINA 4: PLANIFICADOR (INDEPENDIENTE) -->
+<!-- ═══════════════════════════════════════ -->
+<div class="page" id="page-planificador">
+
+  <!-- Sub-tabs del Planificador -->
+  <div style="display:flex;gap:6px;margin-bottom:18px;border-bottom:2px solid #ddd;padding-bottom:0;">
+    <button class="nav-tab active" id="plantab-nuevo" onclick="planShowTab('nuevo')" style="border-radius:10px 10px 0 0;font-size:0.78rem;background:#fff;color:#1a5c38;border:1.5px solid #ddd;border-bottom:none;padding:8px 16px;">📅 Nueva Planificación</button>
+    <button class="nav-tab" id="plantab-registro" onclick="planShowTab('registro')" style="border-radius:10px 10px 0 0;font-size:0.78rem;background:#f0f2f0;color:#555;border:1.5px solid #ddd;border-bottom:none;padding:8px 16px;">📋 Sesiones Programadas</button>
+  </div>
+
+  <!-- TAB: Nueva Planificación -->
+  <div id="plantab-content-nuevo">
+    <div style="display:grid;grid-template-columns:320px 1fr;gap:20px;align-items:start;">
+
+      <!-- Panel izquierdo: configuración -->
+      <div>
+        <div class="card">
+          <div class="stitle green">📅 Planificador de Sesiones</div>
+
+          <div class="section-block green-block">
+            <div class="section-block-title">👤 Paciente</div>
+            <div class="autocomplete-wrap">
+              <input type="text" id="plan-buscar" placeholder="Escribe el nombre…" oninput="planAcBuscar()" autocomplete="off">
+              <div class="autocomplete-list" id="plan-ac-list"></div>
+            </div>
+            <div id="plan-paciente-info" style="display:none;margin-top:8px;padding:9px 12px;background:rgba(76,175,135,0.1);border-radius:10px;font-size:0.82rem;"></div>
+            <button class="btn btn-sm btn-edit" style="margin-top:8px;width:100%;text-align:center;" onclick="showPage('registro')">👤 Ir a registrar nuevo paciente →</button>
+          </div>
+
+          <div class="section-block green-block">
+            <div class="section-block-title">⚙️ Configuración</div>
+
+            <label>📌 Fecha de inicio <span style="font-weight:400;font-size:0.7rem;color:#888;">— o haz clic en cualquier día del calendario</span></label>
+            <input type="date" id="plan-fecha-inicio" onchange="planFechaInicioChange(this.value)" style="font-size:0.95rem;font-weight:700;border-color:#2e7d4f;">
+            <div id="plan-inicio-info" style="font-size:0.72rem;color:#888;margin-top:3px;">Sin fecha de inicio seleccionada</div>
+
+            <label>Hora</label>
+            <select id="plan-hora"></select>
+
+            <label>Profesional</label>
+            <select id="plan-profesional"></select>
+
+            <button type="button" onclick="(function(b){const n=document.getElementById('plan-nota-dist');const open=n.style.display==='block';n.style.display=open?'none':'block';b.querySelector('.plan-nota-arrow').textContent=open?'▾':'▴';})(this)"
+              style="margin-top:4px;width:100%;background:#0d2e1a;border:1.5px solid #2e7d4f;border-radius:10px;padding:9px 13px;font-size:0.76rem;color:#4adf8f;line-height:1.4;cursor:pointer;text-align:left;font-family:'Lato',sans-serif;display:flex;align-items:center;gap:7px;">
+              🎲 <strong>¿Cómo funciona la distribución?</strong>
+              <span class="plan-nota-arrow" style="margin-left:auto;font-size:0.85rem;">▾</span>
+            </button>
+            <div id="plan-nota-dist" style="display:none;background:#0a1e10;border:1.5px solid #2e7d4f;border-top:none;border-radius:0 0 10px 10px;padding:10px 13px;font-size:0.74rem;color:#a0e0b8;line-height:1.6;">
+              El planificador elige <strong>3 días laborables al azar</strong> cada semana (L–V), evitando festivos. Si una semana no tiene días disponibles, se salta y el tratamiento se alarga automáticamente.
+            </div>
+            <div id="plan-dias-warn" style="display:none;"></div>
+
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px;">
+              <div>
+                <label style="margin-top:0;">Sesión inicial</label>
+                <input type="number" id="plan-desde" value="1" min="1" max="38" oninput="planActualizarCalendario()" style="text-align:center;font-size:1rem;font-weight:700;">
+              </div>
+              <div>
+                <label style="margin-top:0;">Nº sesiones</label>
+                <input type="number" id="plan-cuantas" value="38" min="1" max="200" oninput="planActualizarCalendario()" style="text-align:center;font-size:1rem;font-weight:700;">
+              </div>
+            </div>
+          </div>
+
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;font-size:0.71rem;">
+            <span style="display:flex;align-items:center;gap:4px;"><span style="width:14px;height:14px;border-radius:3px;background:#0a2a1a;border:2px solid #4adf8f;display:inline-block;"></span>📌 Inicio</span>
+            <span style="display:flex;align-items:center;gap:4px;"><span style="width:14px;height:14px;border-radius:3px;background:#2e7d4f;display:inline-block;"></span>Sesión</span>
+            <span style="display:flex;align-items:center;gap:4px;"><span style="width:14px;height:14px;border-radius:3px;background:#c87030;display:inline-block;"></span>Festivo</span>
+            <span style="display:flex;align-items:center;gap:4px;"><span style="width:14px;height:14px;border-radius:3px;background:#8a3a3a;display:inline-block;"></span>Fest.+Sesión</span>
+            <span style="display:flex;align-items:center;gap:4px;"><span style="width:14px;height:14px;border-radius:3px;background:#1e1e2e;display:inline-block;border:1px solid #555;">🚫</span>Fin de semana</span>
+            <span style="display:flex;align-items:center;gap:4px;"><span style="width:14px;height:14px;border-radius:3px;background:#f0c040;display:inline-block;"></span>Hito ⭐</span>
+          </div>
+
+          <!-- Resumen conflictos -->
+          <div id="plan-conflictos" style="display:none;margin-top:14px;"></div>
+
+          <button class="btn btn-green" onclick="planProgramar()" style="margin-top:14px;">✅ Confirmar y programar sesiones</button>
+        </div>
+      </div>
+
+      <!-- Calendario grande -->
+      <div class="card" style="padding:16px;">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px;flex-wrap:wrap;">
+          <button onclick="planMesCambiar(-1)" style="padding:6px 13px;border:1.5px solid #aaa;background:white;border-radius:9px;cursor:pointer;font-size:1rem;">‹</button>
+          <div id="plan-mes-label" style="font-family:'Playfair Display',serif;font-size:1.2rem;color:#111;flex:1;text-align:center;font-weight:600;"></div>
+          <button onclick="planMesCambiar(1)"  style="padding:6px 13px;border:1.5px solid #aaa;background:white;border-radius:9px;cursor:pointer;font-size:1rem;">›</button>
+          <button onclick="planIrHoy()" style="padding:5px 12px;border:1.5px solid #80b898;background:#f0f7f4;color:#1a5c38;border-radius:9px;cursor:pointer;font-size:0.78rem;font-weight:700;">Hoy</button>
+        </div>
+        <div id="plan-calendar"></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- TAB: Sesiones Programadas -->
+  <div id="plantab-content-registro" style="display:none;">
+    <div class="card">
+      <div class="stitle green">📋 Sesiones Programadas en el Planificador</div>
+
+      <!-- Filtro paciente para el calendario -->
+      <div style="background:var(--green-soft);border:1px solid #a0ccb4;border-radius:13px;padding:12px 14px;margin-bottom:14px;">
+        <div style="font-size:0.7rem;font-weight:700;color:var(--green);text-transform:uppercase;letter-spacing:0.7px;margin-bottom:8px;">👤 Filtrar calendario por paciente</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+          <select id="planses-filtro-pac" onchange="planRenderSesCalendario();planRenderSesiones();" style="flex:1;min-width:180px;margin:0;">
+            <option value="">— Todos los pacientes —</option>
+          </select>
+          <button class="btn btn-sm btn-edit" onclick="document.getElementById('planses-filtro-pac').value='';planRenderSesCalendario();planRenderSesiones();" style="white-space:nowrap;">✕ Limpiar filtro</button>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;align-items:center;">
+        <input type="text" id="planses-buscar" placeholder="Buscar paciente…" oninput="planRenderSesiones()" style="flex:2;min-width:140px;margin:0;">
+        <select id="planses-filtro-mes" onchange="planRenderSesiones()" style="flex:1;min-width:120px;margin:0;">
+          <option value="">Todos los meses</option>
+        </select>
+      </div>
+      <!-- Calendario de sesiones programadas -->
+      <div id="planses-calendario-wrap" style="margin-bottom:18px;"></div>
+      <!-- Lista de sesiones -->
+      <div id="planses-lista"></div>
+      <div id="planses-empty" style="text-align:center;padding:40px;color:var(--text-light);display:none;">
+        <div style="font-size:2rem;margin-bottom:8px;">📆</div>
+        <div>No hay sesiones programadas aún.</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- PÁGINA 5: HISTORIAL                    -->
+<!-- ═══════════════════════════════════════ -->
+<div class="page" id="page-historial">
+
+  <!-- Stats globales -->
+  <div class="stats-grid" id="hist-stats"></div>
+
+  <!-- Pacientes con todo su historial -->
+  <div class="card">
+    <div class="stitle">📋 Historial de Pacientes</div>
+    <div class="hist-filters">
+      <input type="text" id="hist-buscar" placeholder="Buscar paciente…" oninput="renderHistorial()">
+    </div>
+    <div class="hist-patient-grid" id="hist-lista"></div>
+    <div id="hist-empty" style="text-align:center;padding:40px;color:var(--text-light);display:none;">
+      <div style="font-size:2rem;margin-bottom:8px;">🌷</div>
+      <div>No hay pacientes registrados aún.</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ═══ MODALES ═══ -->
+
+<!-- Modal editar paciente -->
+<div class="modal-overlay" id="modal-edit-pac">
+  <div class="modal">
+    <div class="modal-title">✏️ Editar Paciente</div>
+    <input type="hidden" id="ep-id">
+    <label>Nombre Completo</label><input type="text" id="ep-nombre">
+    <label>DNI</label><input type="text" id="ep-dni">
+    <label>Teléfono</label><input type="tel" id="ep-telefono">
+    <label>Abogado</label><input type="text" id="ep-abogado">
+    <label>Fecha Siniestro</label><input type="date" id="ep-siniestro">
+    <div class="modal-actions">
+      <button class="btn btn-cancel" onclick="cerrarModal('modal-edit-pac')">Cancelar</button>
+      <button class="btn btn-primary" style="flex:2;margin-top:0;" onclick="guardarEditPac()">Guardar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal editar cita médica -->
+<div class="modal-overlay" id="modal-edit-med">
+  <div class="modal">
+    <div class="modal-title blue">✏️ Editar Cita Médica</div>
+    <input type="hidden" id="em-key">
+    <label>Traumatólogo</label><input type="text" id="em-doctor">
+    <label>Tipo de cita</label>
+    <select id="em-tipo">
+      <option value="primera">1ª Vez</option>
+      <option value="revision">Revisión</option>
+      <option value="alta">De Alta</option>
+    </select>
+    <label>Notas</label><textarea id="em-notas"></textarea>
+    <label>Asistencia</label>
+    <select id="em-asistencia">
+      <option value="pendiente">⏳ Pendiente</option>
+      <option value="asistio">✅ Asistió</option>
+      <option value="no_asistio">❌ No asistió</option>
+    </select>
+    <div class="modal-actions">
+      <button class="btn btn-cancel" onclick="cerrarModal('modal-edit-med')">Cancelar</button>
+      <button class="btn btn-blue" style="flex:2;margin-top:0;" onclick="guardarEditMed()">Guardar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal añadir sesión manual en planificador -->
+<div class="modal-overlay" id="modal-sesion-manual">
+  <div class="modal">
+    <div class="modal-title green">➕ Añadir Sesión Manual</div>
+    <div style="font-size:0.75rem;color:#888;margin-bottom:12px;">Para imprevistos: añade una sesión suelta en cualquier día.</div>
+
+    <label>Paciente</label>
+    <div class="autocomplete-wrap">
+      <input type="text" id="sm-buscar" placeholder="Escribe el nombre…" oninput="smAcBuscar()" autocomplete="off">
+      <div class="autocomplete-list" id="sm-ac-list"></div>
+    </div>
+    <div id="sm-paciente-info" style="display:none;margin-top:6px;padding:8px 11px;background:rgba(76,175,135,0.1);border-radius:9px;font-size:0.8rem;"></div>
+    <input type="hidden" id="sm-pac-id">
+
+    <label>Fecha</label>
+    <input type="date" id="sm-fecha" onchange="smCheckFestivo()">
+    <div id="sm-festivo-warn" style="display:none;background:#fff3e8;border:1px solid #e0a060;border-radius:8px;padding:7px 11px;font-size:0.75rem;color:#8a4000;margin-top:5px;">⚠️ Ese día es festivo. Puedes igualmente guardarlo si es necesario.</div>
+
+    <label>Hora</label>
+    <select id="sm-hora"></select>
+
+    <label>Profesional</label>
+    <select id="sm-profesional"></select>
+
+    <label>Número de sesión</label>
+    <input type="number" id="sm-sesion" value="1" min="1" max="38" style="text-align:center;font-size:1.1rem;font-weight:700;">
+
+    <div class="modal-actions">
+      <button class="btn btn-cancel" onclick="cerrarModal('modal-sesion-manual')">Cancelar</button>
+      <button class="btn btn-green" style="flex:2;margin-top:0;" onclick="smGuardar()">✅ Guardar sesión</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal editar cita fisio -->
+<div class="modal-overlay" id="modal-edit-fisio">
+  <div class="modal">
+    <div class="modal-title green">✏️ Editar Sesión Fisioterapia</div>
+    <input type="hidden" id="ef-key">
+    <label>Profesional</label><select id="ef-profesional"></select>
+    <label>📅 Fecha de la sesión <span style="font-weight:400;font-size:0.72rem;color:#888;">(cambiar por imprevisto)</span></label>
+    <input type="date" id="ef-fecha" onchange="checkEfFestivo()">
+    <label>🕐 Hora de la sesión</label>
+    <select id="ef-hora"></select>
+    <label>Asistencia</label>
+    <select id="ef-asistencia">
+      <option value="pendiente">⏳ Pendiente</option>
+      <option value="asistio">✅ Asistió</option>
+      <option value="no_asistio">❌ No asistió</option>
+    </select>
+    <div id="ef-festivo-warn" style="display:none;background:#fff3e8;border:1px solid #e0a060;border-radius:8px;padding:8px 11px;font-size:0.76rem;color:#8a4000;margin-top:8px;">⚠️ Ese día es festivo. Elige otra fecha.</div>
+    <div class="modal-actions">
+      <button class="btn btn-cancel" onclick="cerrarModal('modal-edit-fisio')">Cancelar</button>
+      <button class="btn btn-green" style="flex:2;margin-top:0;" onclick="guardarEditFisio()">Guardar cambios</button>
+    </div>
+  </div>
+</div>
+
+</div><!-- /app -->
+
+<script>
+
+
+// ══════════════════════════════════════════
+// FESTIVOS (calendario laboral español + País Vasco)
+// ══════════════════════════════════════════
+const KEY_FESTIVOS = 'ag2_festivos';
+
+// Festivos nacionales + País Vasco 2025-2026 precargados
+const FESTIVOS_DEFAULT = [
+  // 2025 nacionales
+  {fecha:'2025-01-01',nombre:'Año Nuevo'},
+  {fecha:'2025-01-06',nombre:'Reyes Magos'},
+  {fecha:'2025-04-17',nombre:'Jueves Santo'},
+  {fecha:'2025-04-18',nombre:'Viernes Santo'},
+  {fecha:'2025-05-01',nombre:'Día del Trabajo'},
+  {fecha:'2025-08-15',nombre:'Asunción de la Virgen'},
+  {fecha:'2025-10-12',nombre:'Fiesta Nacional de España'},
+  {fecha:'2025-11-01',nombre:'Todos los Santos'},
+  {fecha:'2025-12-06',nombre:'Día de la Constitución'},
+  {fecha:'2025-12-08',nombre:'Inmaculada Concepción'},
+  {fecha:'2025-12-25',nombre:'Navidad'},
+  // 2025 País Vasco
+  {fecha:'2025-04-28',nombre:'Día del País Vasco (trasladado)'},
+  {fecha:'2025-07-25',nombre:'Santiago Apóstol'},
+  // Bilbao / Bizkaia
+  {fecha:'2025-08-25',nombre:'Semana Grande Bilbao (festivo local)'},
+  // 2026 nacionales
+  {fecha:'2026-01-01',nombre:'Año Nuevo'},
+  {fecha:'2026-01-06',nombre:'Reyes Magos'},
+  {fecha:'2026-04-02',nombre:'Jueves Santo'},
+  {fecha:'2026-04-03',nombre:'Viernes Santo'},
+  {fecha:'2026-05-01',nombre:'Día del Trabajo'},
+  {fecha:'2026-08-15',nombre:'Asunción de la Virgen'},
+  {fecha:'2026-10-12',nombre:'Fiesta Nacional de España'},
+  {fecha:'2026-11-01',nombre:'Todos los Santos'},
+  {fecha:'2026-12-07',nombre:'Día de la Constitución (trasladado)'},
+  {fecha:'2026-12-08',nombre:'Inmaculada Concepción'},
+  {fecha:'2026-12-25',nombre:'Navidad'},
+  // 2026 País Vasco
+  {fecha:'2026-04-27',nombre:'Día del País Vasco'},
+  {fecha:'2026-07-25',nombre:'Santiago Apóstol'},
+  {fecha:'2026-08-25',nombre:'Semana Grande Bilbao (festivo local)'},
+];
+
+let festivosCustom = JSON.parse(localStorage.getItem(KEY_FESTIVOS) || 'null');
+if(festivosCustom === null){
+  festivosCustom = [...FESTIVOS_DEFAULT];
+  localStorage.setItem(KEY_FESTIVOS, JSON.stringify(festivosCustom));
+}
+
+function saveFestivos(){ localStorage.setItem(KEY_FESTIVOS, JSON.stringify(festivosCustom)); }
+
+function getFestivoName(dateStr){
+  const f = festivosCustom.find(f=>f.fecha===dateStr);
+  return f ? f.nombre : null;
+}
+function isFestivo(dateStr){ return !!getFestivoName(dateStr); }
+function isWeekend(dateStr){
+  const [y,m,d]=dateStr.split('-').map(Number);
+  const dt=new Date(y,m-1,d);
+  return dt.getDay()===0||dt.getDay()===6;
+}
+function isNonWorkday(dateStr){ return isWeekend(dateStr) || isFestivo(dateStr); }
+
+function renderListaFestivos(){
+  const el = document.getElementById('lista-festivos');
+  if(!el) return;
+  const sorted = [...festivosCustom].sort((a,b)=>a.fecha.localeCompare(b.fecha));
+  if(!sorted.length){ el.innerHTML='<div style="color:#aaa;font-size:0.78rem;padding:8px;">Sin días festivos configurados.</div>'; return; }
+  el.innerHTML = sorted.map(f=>`
+    <div class="festivo-chip">
+      <span class="fc-date">📅 ${fmtFechaCorta(f.fecha)}</span>
+      <span class="fc-name">${f.nombre}</span>
+      <button class="btn btn-sm btn-danger" onclick="eliminarFestivo('${f.fecha}')">✕</button>
+    </div>`).join('');
+}
+
+function agregarFestivo(){
+  const fecha = document.getElementById('inp-festivo').value;
+  const nombre = document.getElementById('inp-festivo-nombre').value.trim() || 'Festivo';
+  if(!fecha) return alert('Selecciona una fecha.');
+  if(festivosCustom.find(f=>f.fecha===fecha)) return alert('Esa fecha ya está marcada como festivo.');
+  festivosCustom.push({fecha, nombre});
+  saveFestivos();
+  document.getElementById('inp-festivo').value='';
+  document.getElementById('inp-festivo-nombre').value='';
+  renderListaFestivos();
+  renderWeekTabsMed(); renderWeekTabsFisio();
+}
+
+function eliminarFestivo(fecha){
+  festivosCustom = festivosCustom.filter(f=>f.fecha!==fecha);
+  saveFestivos();
+  renderListaFestivos();
+  renderWeekTabsMed(); renderWeekTabsFisio();
+}
+
+// ══════════════════════════════════════════
+// CONSTANTES Y DATOS
+// ══════════════════════════════════════════
+const DAYS_ES = ['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
+const MESES = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+const START_H = 10, END_H = 20;
+
+function getSlots(){
+  const s=[];
+  for(let h=START_H;h<END_H;h++){
+    s.push(`${String(h).padStart(2,'0')}:00`);
+    if(h<19) s.push(`${String(h).padStart(2,'0')}:30`);
+  }
+  s.push('19:30');
+  return s;
+}
+
+// localStorage keys
+const KEY_PACS   = 'ag2_pacientes';
+const KEY_MEDS   = 'ag2_citas_med';
+const KEY_FISIOS = 'ag2_citas_fisio';
+const KEY_PROFS  = 'ag2_profs';
+
+function todayStr(){
+  const now = new Date();
+  const y = now.getFullYear();
+  const m = String(now.getMonth()+1).padStart(2,'0');
+  const d = String(now.getDate()).padStart(2,'0');
+  return `${y}-${m}-${d}`;
+}
+// Devuelve fecha local YYYY-MM-DD sin desfase UTC (España UTC+1/UTC+2)
+function localDateStr(dt){
+  const y = dt.getFullYear();
+  const m = String(dt.getMonth()+1).padStart(2,'0');
+  const d = String(dt.getDate()).padStart(2,'0');
+  return `${y}-${m}-${d}`;
+}
+
+let pacientes    = JSON.parse(localStorage.getItem(KEY_PACS)   || '{}');
+let citasMed     = JSON.parse(localStorage.getItem(KEY_MEDS)   || '{}');
+let citasFisio   = JSON.parse(localStorage.getItem(KEY_FISIOS) || '{}');
+let profesionales= JSON.parse(localStorage.getItem(KEY_PROFS)  || '["Fisioterapeuta 1"]');
+
+let selectedDateMed  = todayStr();
+let selectedDateFisio= todayStr();
+let tipoCitaMed = 'primera';
+let medPacId = null;
+let fisioPacId = null;
+
+function save(){
+  localStorage.setItem(KEY_PACS,   JSON.stringify(pacientes));
+  localStorage.setItem(KEY_MEDS,   JSON.stringify(citasMed));
+  localStorage.setItem(KEY_FISIOS, JSON.stringify(citasFisio));
+  localStorage.setItem(KEY_PROFS,  JSON.stringify(profesionales));
+}
+function uid(){ return Date.now().toString(36)+Math.random().toString(36).slice(2,6); }
+function fmtFecha(str){
+  if(!str) return '—';
+  const [y,m,d]=str.split('-');
+  const dt=new Date(+y,+m-1,+d);
+  return `${DAYS_ES[dt.getDay()]} ${+d} de ${MESES[+m-1]} ${y}`;
+}
+function fmtFechaCorta(str){
+  if(!str) return '—';
+  const [y,m,d]=str.split('-');
+  return `${+d}/${+m}/${y}`;
+}
+function getInitials(nombre){
+  const p=nombre.trim().split(' ').filter(Boolean);
+  return p.length>=2?(p[0][0]+p[1][0]).toUpperCase():nombre.slice(0,2).toUpperCase();
+}
+function asistBadge(a){
+  if(a==='asistio')    return '<span class="attend-badge badge-asistio">✅ Asistió</span>';
+  if(a==='no_asistio') return '<span class="attend-badge badge-no">❌ No asistió</span>';
+  return '<span class="attend-badge badge-pend">⏳ Pendiente</span>';
+}
+function tipoBadge(t){
+  if(t==='primera')  return '<span class="badge-tipo badge-primera">1ª Vez</span>';
+  if(t==='revision') return '<span class="badge-tipo badge-revision">Revisión</span>';
+  if(t==='alta')     return '<span class="badge-tipo badge-alta">De Alta</span>';
+  return '';
+}
+
+// ══════════════════════════════════════════
+// NAVEGACIÓN
+// ══════════════════════════════════════════
+function showPage(p){
+  document.querySelectorAll('.page').forEach(el=>el.classList.remove('active'));
+  document.querySelectorAll('.top-nav .nav-tab').forEach(el=>el.classList.remove('active'));
+  document.querySelectorAll('.bottom-tab').forEach(el=>el.classList.remove('active'));
+  document.getElementById('page-'+p).classList.add('active');
+  const idx=['registro','medica','fisio','planificador','historial'].indexOf(p);
+  document.querySelectorAll('.top-nav .nav-tab')[idx].classList.add('active');
+  const btab = document.getElementById('btab-'+p);
+  if(btab) btab.classList.add('active');
+  if(p==='historial'){ renderHistStats(); renderHistorial(); }
+  if(p==='medica'){ irHoyMed(); }
+  if(p==='fisio'){ irHoyFisio(); populateProfsFisio('fisio-profesional'); }
+  if(p==='registro'){ renderListaPacientes(); }
+  if(p==='planificador'){ planInit(); }
+}
+function irACitaMedica(){
+  showPage('medica');
+  // Si había paciente recién registrado, pre-rellenar búsqueda
+  const lastId = window._lastRegId;
+  if(lastId && pacientes[lastId]){
+    const p = pacientes[lastId];
+    document.getElementById('med-buscar').value = p.nombre;
+    seleccionarPaciente('med', lastId);
+  }
+}
+
+// ══════════════════════════════════════════
+// HORAS
+// ══════════════════════════════════════════
+function populateHora(id){
+  const el=document.getElementById(id);
+  if(!el) return;
+  el.innerHTML=getSlots().map(s=>`<option>${s}</option>`).join('');
+}
+function populateProfsFisio(id, cur=''){
+  const el=document.getElementById(id);
+  if(!el) return;
+  if(!profesionales.length){el.innerHTML='<option value="">Sin profesionales</option>';return;}
+  el.innerHTML=profesionales.map(p=>`<option value="${p}" ${p===cur?'selected':''}>${p}</option>`).join('');
+}
+
+// ══════════════════════════════════════════
+// AUTOCOMPLETE PACIENTES
+// ══════════════════════════════════════════
+function acBuscar(prefix){
+  const q=(document.getElementById(prefix+'-buscar').value||'').toLowerCase().trim();
+  const list=document.getElementById(prefix+'-ac-list');
+  if(!q){ list.classList.remove('open'); return; }
+  const matches=Object.values(pacientes).filter(p=>p.nombre.toLowerCase().includes(q)).slice(0,8);
+  if(!matches.length){ list.classList.remove('open'); return; }
+  list.innerHTML=matches.map(p=>`
+    <div class="autocomplete-item" onclick="seleccionarPaciente('${prefix}','${p.id}')">
+      <div>
+        <div class="ac-name">🌸 ${p.nombre}</div>
+        <div class="ac-sub">${p.dni?'DNI: '+p.dni+' · ':''}${p.telefono?'📞 '+p.telefono:''}</div>
+      </div>
+    </div>`).join('');
+  list.classList.add('open');
+}
+function seleccionarPaciente(prefix, id){
+  const p=pacientes[id];
+  if(!p) return;
+  document.getElementById(prefix+'-buscar').value=p.nombre;
+  document.getElementById(prefix+'-ac-list').classList.remove('open');
+  const infoEl=document.getElementById(prefix+'-paciente-info');
+  infoEl.style.display='block';
+  infoEl.innerHTML=`<strong>${p.nombre}</strong>${p.dni?' · DNI: '+p.dni:''}${p.telefono?' · 📞 '+p.telefono:''}${p.abogado?'<br>⚖️ '+p.abogado:''}${p.siniestro?' · 📄 Siniestro: '+p.siniestro:''}`;
+  if(prefix==='med') medPacId=id;
+  if(prefix==='fisio') fisioPacId=id;
+  if(prefix==='plan') planPacId=id;
+}
+// Cerrar autocomplete al hacer clic fuera
+document.addEventListener('click', e=>{
+  if(!e.target.closest('.autocomplete-wrap')){
+    document.querySelectorAll('.autocomplete-list').forEach(l=>l.classList.remove('open'));
+  }
+});
+
+// ══════════════════════════════════════════
+// REGISTRO DE PACIENTES
+// ══════════════════════════════════════════
+function registrarPaciente(){
+  const nombre=document.getElementById('reg-nombre').value.trim();
+  const dni=document.getElementById('reg-dni').value.trim();
+  const telefono=document.getElementById('reg-telefono').value.trim();
+  const abogado=document.getElementById('reg-abogado').value.trim();
+  const siniestro=document.getElementById('reg-siniestro').value.trim();
+  if(!nombre) return alert('El nombre completo es obligatorio.');
+  const id=uid();
+  pacientes[id]={id,nombre,dni,telefono,abogado,siniestro,fechaReg:todayStr()};
+  save();
+  window._lastRegId=id;
+  // Mostrar banner éxito
+  document.getElementById('reg-success-nombre').textContent=nombre+(dni?' — DNI: '+dni:'');
+  document.getElementById('reg-success').classList.add('show');
+  // Limpiar
+  ['reg-nombre','reg-dni','reg-telefono','reg-abogado','reg-siniestro'].forEach(id=>document.getElementById(id).value='');
+  renderListaPacientes();
+}
+
+function renderListaPacientes(){
+  const q=(document.getElementById('buscar-reg').value||'').toLowerCase();
+  const lista=document.getElementById('lista-pacientes-reg');
+  const empty=document.getElementById('lista-pacientes-empty');
+  let pacs=Object.values(pacientes).filter(p=>!q||p.nombre.toLowerCase().includes(q)||( p.dni&&p.dni.toLowerCase().includes(q)));
+  pacs.sort((a,b)=>a.nombre.localeCompare(b.nombre));
+  if(!pacs.length){lista.innerHTML='';empty.style.display='block';return;}
+  empty.style.display='none';
+  lista.innerHTML=pacs.map(p=>{
+    const nMed=Object.values(citasMed).filter(c=>c.pacId===p.id).length;
+    const nFisio=Object.values(citasFisio).filter(c=>c.pacId===p.id).length;
+    return `<div style="display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--pink-soft);">
+      <div style="width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--pink-deep),var(--rose-dark));display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:0.85rem;flex-shrink:0;">${getInitials(p.nombre)}</div>
+      <div style="flex:1;min-width:0;">
+        <div style="font-weight:700;font-size:0.9rem;color:var(--rose-dark);">${p.nombre}</div>
+        <div style="font-size:0.73rem;color:var(--text-light);">${p.dni?'DNI: '+p.dni+' · ':''}${p.telefono?'📞 '+p.telefono:''}</div>
+        <div style="margin-top:3px;display:flex;gap:4px;flex-wrap:wrap;">
+          ${p.abogado?`<span class="info-pill amber">⚖️ ${p.abogado}</span>`:''}
+          ${p.siniestro?`<span class="info-pill">📄 ${fmtFechaCorta(p.siniestro)}</span>`:''}
+          ${nMed?`<span class="info-pill blue" style="background:var(--blue-soft);border-color:#c0d8f5;color:var(--blue);">🦴 ${nMed} cita${nMed!==1?'s':''} médica${nMed!==1?'s':''}</span>`:''}
+          ${nFisio?`<span class="info-pill green">💪 ${nFisio} sesión${nFisio!==1?'es':''}</span>`:''}
+        </div>
+      </div>
+      <div style="display:flex;gap:4px;">
+        <button class="btn btn-sm btn-edit pac-edit-btn" data-id="${p.id}">✏️</button>
+        <button class="btn btn-sm btn-danger pac-del-btn" data-id="${p.id}">✕</button>
+      </div>
+    </div>`;
+  }).join('');
+
+  // Attach events via data attributes to avoid quote-escaping issues with IDs
+  lista.querySelectorAll('.pac-edit-btn').forEach(btn=>{
+    btn.addEventListener('click', ()=>abrirEditPac(btn.dataset.id));
+  });
+  lista.querySelectorAll('.pac-del-btn').forEach(btn=>{
+    btn.addEventListener('click', ()=>eliminarPac(btn.dataset.id));
+  });
+}
+
+function abrirEditPac(id){
+  const p=pacientes[id];
+  document.getElementById('ep-id').value=id;
+  document.getElementById('ep-nombre').value=p.nombre;
+  document.getElementById('ep-dni').value=p.dni||'';
+  document.getElementById('ep-telefono').value=p.telefono||'';
+  document.getElementById('ep-abogado').value=p.abogado||'';
+  document.getElementById('ep-siniestro').value=p.siniestro||'';
+  document.getElementById('modal-edit-pac').classList.add('open');
+}
+function guardarEditPac(){
+  const id=document.getElementById('ep-id').value;
+  pacientes[id].nombre=document.getElementById('ep-nombre').value.trim()||pacientes[id].nombre;
+  pacientes[id].dni=document.getElementById('ep-dni').value.trim();
+  pacientes[id].telefono=document.getElementById('ep-telefono').value.trim();
+  pacientes[id].abogado=document.getElementById('ep-abogado').value.trim();
+  pacientes[id].siniestro=document.getElementById('ep-siniestro').value.trim();
+  save();cerrarModal('modal-edit-pac');renderListaPacientes();
+}
+function eliminarPac(id){
+  const p=pacientes[id];
+  const nPlan=Object.values(planSesiones).filter(s=>s.pacId===id).length;
+  const extraMsg=nPlan>0?`\n📅 También se eliminarán ${nPlan} sesión${nPlan!==1?'es':''} del Planificador.`:'';
+  if(!confirm(`¿Eliminar a "${p.nombre}" y todas sus citas?${extraMsg}`)) return;
+  delete pacientes[id];
+  // Eliminar citas médicas y fisio asociadas
+  for(const k in citasMed) if(citasMed[k].pacId===id) delete citasMed[k];
+  for(const k in citasFisio) if(citasFisio[k].pacId===id) delete citasFisio[k];
+  // Eliminar sesiones del planificador asociadas
+  for(const k in planSesiones) if(planSesiones[k].pacId===id) delete planSesiones[k];
+  save(); savePlan(); renderListaPacientes();
+}
+
+// ══════════════════════════════════════════
+// PROFESIONALES
+// ══════════════════════════════════════════
+function renderProfesionales(){
+  const el=document.getElementById('lista-profesionales');
+  if(!profesionales.length){el.innerHTML='<div style="color:var(--text-light);font-size:0.8rem;padding:10px 0;text-align:center;">Sin profesionales</div>';return;}
+  el.innerHTML=profesionales.map((p,i)=>`
+    <div class="chip">
+      <span><span class="chip-num">#${i+1}</span>${p}</span>
+      <div class="chip-actions">
+        <button class="btn btn-sm btn-edit" onclick="editarProf(${i})">✏️</button>
+        <button class="btn btn-sm btn-danger" onclick="eliminarProf(${i})">✕</button>
+      </div>
+    </div>`).join('');
+  populateProfsFisio('fisio-profesional');
+  populateProfsFisio('ef-profesional');
+}
+function agregarProfesional(){
+  const v=document.getElementById('inp-prof').value.trim();
+  if(!v) return alert('Escribe el nombre.');
+  if(profesionales.includes(v)) return alert('Ya existe ese profesional.');
+  profesionales.push(v);document.getElementById('inp-prof').value='';
+  save();renderProfesionales();
+}
+function editarProf(i){
+  const n=prompt('Nuevo nombre:',profesionales[i]);
+  if(!n?.trim()) return;
+  const old=profesionales[i];profesionales[i]=n.trim();
+  for(const k in citasFisio) if(citasFisio[k].profesional===old) citasFisio[k].profesional=n.trim();
+  save();renderProfesionales();renderScheduleFisio();
+}
+function eliminarProf(i){
+  if(!confirm(`¿Eliminar a "${profesionales[i]}"?`)) return;
+  profesionales.splice(i,1);save();renderProfesionales();
+}
+
+// ══════════════════════════════════════════
+// TIPO CITA MÉDICA
+// ══════════════════════════════════════════
+function setTipo(t){
+  tipoCitaMed=t;
+  ['primera','revision','alta'].forEach(x=>{
+    document.getElementById('tipo-'+x).classList.toggle('active',x===t);
+  });
+}
+
+// ══════════════════════════════════════════
+// CITA MÉDICA
+// ══════════════════════════════════════════
+function agregarCitaMedica(){
+  if(!medPacId||!pacientes[medPacId]) return alert('Selecciona un paciente registrado.');
+  const fecha=document.getElementById('med-fecha').value;
+  const hora=document.getElementById('med-hora').value;
+  const doctor=document.getElementById('med-doctor').value.trim();
+  const notas=document.getElementById('med-notas').value.trim();
+  if(!fecha) return alert('Selecciona una fecha.');
+  if(isWeekend(fecha)){
+    const dow = new Date(fecha+'T00:00:00').getDay();
+    if(!confirm(`⚠️ El día seleccionado es ${dow===6?'sábado':'domingo'}.\nNormalmente la clínica no trabaja ese día.\n¿Deseas añadir la cita igualmente?`)) return;
+  }
+  if(isFestivo(fecha)){
+    if(!confirm(`⚠️ El ${fmtFechaCorta(fecha)} es festivo: ${getFestivoName(fecha)}.\n¿Deseas añadir la cita igualmente?`)) return;
+  }
+  const enSlot=Object.values(citasMed).filter(c=>c.fecha===fecha&&c.hora===hora).length;
+  if(enSlot>=2) return alert(`El horario ${hora} ya tiene 2 pacientes. Elige otro horario.`);
+  const key=`med|${fecha}|${hora}|${uid()}`;
+  citasMed[key]={pacId:medPacId,nombre:pacientes[medPacId].nombre,fecha,hora,doctor,notas,tipo:tipoCitaMed,asistencia:'pendiente'};
+  save();
+  selectedDateMed=fecha;renderDateUIMed();renderScheduleMed();
+  // limpiar
+  document.getElementById('med-buscar').value='';
+  document.getElementById('med-paciente-info').style.display='none';
+  document.getElementById('med-notas').value='';
+  document.getElementById('med-doctor').value='';
+  medPacId=null;
+  alert('✅ Cita médica añadida correctamente.');
+}
+
+function renderScheduleMed(){
+  const el=document.getElementById('med-schedule-grid');
+  const slots=getSlots();
+  const dayKeys=Object.entries(citasMed).filter(([k,c])=>c.fecha===selectedDateMed);
+  const byHora={};
+  dayKeys.forEach(([k,c])=>{
+    if(!byHora[c.hora]) byHora[c.hora]=[];
+    byHora[c.hora].push({...c,key:k});
+  });
+  el.innerHTML=slots.map(hora=>{
+    const citas=byHora[hora]||[];
+    const slotMed=(c)=>c?`
+      <div style="flex:1;min-width:0;background:var(--blue-soft);border:1.5px solid #a0c0e8;border-radius:10px;padding:8px 10px;">
+        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+          <span class="slot-name blue">🦴 ${c.nombre}</span>
+          ${tipoBadge(c.tipo)}
+        </div>
+        ${c.doctor?`<div class="slot-sub">👨‍⚕️ ${c.doctor}</div>`:''}
+        ${c.notas?`<div class="slot-sub" style="font-style:italic;">📝 ${c.notas}</div>`:''}
+        <div class="slot-actions">
+          <button class="attend-btn ${c.asistencia==='asistio'?'asistio':'inactive'}" onclick="marcarAsistMed('${c.key}','asistio')">✅</button>
+          <button class="attend-btn ${c.asistencia==='no_asistio'?'no-asistio':'inactive'}" onclick="marcarAsistMed('${c.key}','no_asistio')">❌</button>
+          <button class="btn btn-sm btn-edit" onclick="abrirEditMed('${c.key}')">✏️</button>
+          <button class="btn btn-sm btn-danger" onclick="eliminarCitaMed('${c.key}')">✕</button>
+        </div>
+      </div>`:`
+      <div style="flex:1;min-width:0;border:1.5px dashed #c0d8f5;border-radius:10px;padding:8px 10px;background:#f5f9ff;cursor:pointer;" onclick="quickAddMed('${hora}')">
+        <div class="slot-empty-hint" style="color:#8ab0d8;">+ Disponible</div>
+      </div>`;
+    return `<div class="time-slot">
+      <div class="time-label">${hora}</div>
+      <div style="display:flex;gap:6px;flex:1;">${slotMed(citas[0]||null)}${slotMed(citas[1]||null)}</div>
+    </div>`;
+  }).join('');
+}
+function marcarAsistMed(key,val){
+  if(!citasMed[key]) return;
+  citasMed[key].asistencia=citasMed[key].asistencia===val?'pendiente':val;
+  save();renderScheduleMed();
+}
+function eliminarCitaMed(key){
+  if(!confirm(`¿Eliminar cita de ${citasMed[key].nombre}?`)) return;
+  delete citasMed[key];save();renderScheduleMed();
+}
+function quickAddMed(hora){
+  document.getElementById('med-fecha').value=selectedDateMed;
+  document.getElementById('med-hora').value=hora;
+  document.getElementById('med-buscar').focus();
+}
+function abrirEditMed(key){
+  const c=citasMed[key];
+  document.getElementById('em-key').value=key;
+  document.getElementById('em-doctor').value=c.doctor||'';
+  document.getElementById('em-tipo').value=c.tipo||'primera';
+  document.getElementById('em-notas').value=c.notas||'';
+  document.getElementById('em-asistencia').value=c.asistencia||'pendiente';
+  document.getElementById('modal-edit-med').classList.add('open');
+}
+function guardarEditMed(){
+  const key=document.getElementById('em-key').value;
+  citasMed[key].doctor=document.getElementById('em-doctor').value.trim();
+  citasMed[key].tipo=document.getElementById('em-tipo').value;
+  citasMed[key].notas=document.getElementById('em-notas').value.trim();
+  citasMed[key].asistencia=document.getElementById('em-asistencia').value;
+  save();cerrarModal('modal-edit-med');renderScheduleMed();
+}
+
+// DATE MED
+function irHoyMed(){
+  let ds=todayStr();
+  while(isNonWorkday(ds)){
+    const d=new Date(ds+'T00:00:00');d.setDate(d.getDate()+1);
+    ds=localDateStr(d);
+  }
+  selectedDateMed=ds;
+  renderDateUIMed();renderScheduleMed();
+}
+function cambiarFechaMed(v){if(v){selectedDateMed=v;renderDateUIMed();renderScheduleMed();}}
+function renderDateUIMed(){
+  document.getElementById('med-fecha-nav').value=selectedDateMed;
+  document.getElementById('med-fecha-badge').textContent=fmtFecha(selectedDateMed);
+  renderWeekTabsMed();
+}
+function renderWeekTabsMed(){
+  const base=new Date(selectedDateMed+'T00:00:00');
+  const dow=base.getDay();
+  const monday=new Date(base);monday.setDate(base.getDate()-(dow===0?6:dow-1));
+  let html='';
+  for(let i=0;i<7;i++){
+    const d=new Date(monday);d.setDate(monday.getDate()+i);
+    const ds=localDateStr(d);
+    const wk=d.getDay()===0||d.getDay()===6;
+    const fest=isFestivo(ds);
+    const nonWork=wk||fest;
+    let cls=`day-tab ${ds===selectedDateMed?'active':''}`;
+    let action='';
+    if(wk){cls+=' weekend';action=`alert('La clínica no trabaja los sábados ni domingos.')`;}
+    else if(fest){cls+=' festivo';action=`alert('Día festivo: '+getFestivoName('${ds}'))`;}
+    else{action=`selectDateMed('${ds}')`;}
+    html+=`<button class="${cls}" onclick="${action}" title="${fest?getFestivoName(ds):''}">${DAYS_ES[d.getDay()].slice(0,3)} ${d.getDate()}${fest?' 🎉':''}</button>`;
+  }
+  document.getElementById('med-day-tabs').innerHTML=html;
+  // Mostrar banner festivo si el día seleccionado es festivo
+  const bn=document.getElementById('med-holiday-banner');
+  const fn=getFestivoName(selectedDateMed);
+  if(fn){bn.style.display='block';document.getElementById('med-holiday-name').textContent=fn;}
+  else{bn.style.display='none';}
+}
+function selectDateMed(d){selectedDateMed=d;renderDateUIMed();renderScheduleMed();}
+
+// ══════════════════════════════════════════
+// CITA FISIOTERAPIA
+// ══════════════════════════════════════════
+
+// Si la fecha cae en día no laborable (fin de semana o festivo), la mueve al siguiente laborable
+function skipToWorkday(dateStr){
+  let ds = dateStr;
+  while(isNonWorkday(ds)){
+    const d = new Date(ds + 'T00:00:00');
+    d.setDate(d.getDate() + 1);
+    ds = localDateStr(d);
+  }
+  return ds;
+}
+
+// Devuelve el lunes de la semana de una fecha YYYY-MM-DD
+function getLuneSemana(dateStr){
+  const d = new Date(dateStr + 'T00:00:00');
+  const dow = d.getDay();
+  const diff = (dow === 0) ? -6 : 1 - dow;
+  d.setDate(d.getDate() + diff);
+  return localDateStr(d);
+}
+
+// Informa cuando se marcan 4+ días (el planificador ajusta automáticamente a máx. 3/semana)
+function planChequearDias(){
+  const n = planGetDiasSeleccionados().length;
+  const warn = document.getElementById('plan-dias-warn');
+  const num  = document.getElementById('plan-dias-warn-num');
+  if(!warn) return;
+  if(n >= 4){
+    num.textContent = n;
+    warn.style.display = 'block';
+    warn.innerHTML = `ℹ️ Has marcado <strong>${n} días</strong> por semana. El planificador aplicará automáticamente el límite de <strong>3 sesiones/semana</strong>: las sesiones que superen ese límite se trasladarán a la semana siguiente. Las sesiones totales pueden quedar repartidas en más semanas de lo esperado.`;
+  } else {
+    warn.style.display = 'none';
+  }
+}
+
+// ── Generador de fechas con distribución ALEATORIA, máx. 3 sesiones/semana ──
+//
+// Por cada semana L→V:
+//   - Recoge los días marcados por el usuario que estén disponibles (no festivo, no finde)
+//   - Si hay más de 3, elige 3 AL AZAR entre ellos
+//   - Si hay 3 o menos, los usa todos
+//   - Los ordena cronológicamente y los añade al array
+//   - Si la semana no tiene días disponibles la salta → tratamiento se alarga
+function calcFisioDates(startStr, desde, cuantas, diasSemana){
+  const diasBase = (diasSemana && diasSemana.length > 0)
+    ? diasSemana.slice().filter(d => d >= 1 && d <= 5)
+    : [1,3,5];
+  const MAX_POR_SEMANA = 3;
+  const dates = [];
+
+  const startDate = new Date(startStr + 'T00:00:00');
+  let lunesActual = new Date(getLuneSemana(startStr) + 'T00:00:00');
+
+  let iter = 0;
+  while(dates.length < cuantas && iter < 500){
+    iter++;
+
+    const candidatos = [];
+    for(let offset = 0; offset <= 4; offset++){
+      const dia = new Date(lunesActual);
+      dia.setDate(lunesActual.getDate() + offset);
+      if(dia < startDate) continue;
+      const ds = localDateStr(dia);
+      if(!diasBase.includes(dia.getDay())) continue;
+      if(isWeekend(ds) || isFestivo(ds)) continue;
+      candidatos.push(ds);
+    }
+
+    if(candidatos.length > 0){
+      const pool = candidatos.slice();
+      const elegidos = [];
+      const cuantosTomar = Math.min(MAX_POR_SEMANA, pool.length, cuantas - dates.length);
+      while(elegidos.length < cuantosTomar && pool.length > 0){
+        const idx = Math.floor(Math.random() * pool.length);
+        elegidos.push(pool.splice(idx, 1)[0]);
+      }
+      elegidos.sort();
+      elegidos.forEach(d => dates.push(d));
+    }
+
+    lunesActual.setDate(lunesActual.getDate() + 7);
+  }
+
+  return dates;
+}
+
+function syncDiasSemana(){
+  const checks = document.querySelectorAll('.dia-semana-check');
+  const sel = Array.from(checks).filter(c=>c.checked).map(c=>parseInt(c.value));
+  const warn = document.getElementById('dias-warn');
+  if(!warn) return;
+  const hasWeekend = sel.includes(0) || sel.includes(6);
+  const msgs = [];
+  if(sel.length === 0){
+    warn.style.display = 'block';
+    warn.innerHTML = '⚠️ Selecciona al menos un día de la semana.';
+    return;
+  }
+  if(hasWeekend){
+    msgs.push('⚠️ Has seleccionado ' + (sel.includes(6)&&sel.includes(0)?'sábado y domingo':sel.includes(6)?'sábado':'domingo') + '. Normalmente la clínica no trabaja esos días. Las sesiones se programarán igualmente.');
+  }
+  warn.style.display = msgs.length ? 'block' : 'none';
+  warn.innerHTML = msgs.join('<br>');
+}
+
+function getSelectedDias(){
+  const checks = document.querySelectorAll('.dia-semana-check:checked');
+  return Array.from(checks).map(c=>parseInt(c.value));
+}
+
+// Preview dinámico al cambiar los campos
+function previewFisio(){
+  const fechaEl = document.getElementById('fisio-fecha');
+  const prevEl  = document.getElementById('fisio-preview');
+  const cuantasEl = document.getElementById('fisio-sesion-cuantas');
+  if(!fechaEl || !prevEl || !cuantasEl) return;
+  const fecha   = fechaEl.value;
+  const desde   = parseInt(document.getElementById('fisio-sesion-cuantas-desde')?.value) || parseInt(document.getElementById('fisio-sesion-desde')?.value) || 1;
+  const cuantas = parseInt(cuantasEl.value) || 1;
+  const prev    = prevEl;
+  const diasSel = getSelectedDias();
+
+  if(!fecha){ prev.style.display='none'; return; }
+  if(diasSel.length === 0){
+    prev.style.display = 'block';
+    prev.innerHTML = '<span style="color:#e74c3c;">⚠️ Selecciona al menos un día de la semana.</span>';
+    return;
+  }
+
+  // Validar rangos
+  const hasta = desde + cuantas - 1;
+  if(desde < 1 || desde > 38 || cuantas < 1 || hasta > 38){
+    prev.style.display = 'block';
+    prev.innerHTML = '<span style="color:#e74c3c;">⚠️ Revisa los números: sesión inicial + cantidad no puede superar 38.</span>';
+    return;
+  }
+
+  // Aviso si fecha de inicio es fin de semana o festivo
+  let fechaWarn = '';
+  if(isWeekend(fecha)){
+    const dow = new Date(fecha+'T00:00:00').getDay();
+    fechaWarn = `<div style="color:#c87030;margin-bottom:6px;">⚠️ La fecha de inicio es ${dow===6?'sábado':'domingo'}.</div>`;
+  } else if(isFestivo(fecha)){
+    fechaWarn = `<div style="color:#c87030;margin-bottom:6px;">⚠️ La fecha de inicio es festivo: ${getFestivoName(fecha)}.</div>`;
+  }
+
+  const fechas   = calcFisioDates(fecha, desde, cuantas, diasSel);
+  if(!fechas.length){ prev.style.display='none'; return; }
+  const primera  = fmtFechaCorta(fechas[0]);
+  const ultima   = fmtFechaCorta(fechas[fechas.length - 1]);
+  const hitos    = [10,20,30,38].filter(h => h >= desde && h <= hasta);
+  const hitosStr = hitos.length ? hitos.map(h=>`<span class="session-milestone" style="font-size:0.66rem;">⭐ Ses.${h}</span>`).join(' ') : '—';
+  const DIAS_NOMBRES = ['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'];
+  const diasNombres = diasSel.map(d=>DIAS_NOMBRES[d]).join(' · ');
+
+  // Detectar sesiones problemáticas y construir inputs para cambiar fecha
+  const conflictoRows = fechas.map((f, i) => {
+    const esFest = isFestivo(f);
+    const esFinde = isWeekend(f);
+    if(esFest || esFinde){
+      const numSes = desde + i;
+      const razon = esFest ? '🎉 '+getFestivoName(f) : '📅 fin de semana';
+      return `<div style="display:flex;align-items:center;gap:8px;padding:5px 0;border-bottom:1px solid rgba(200,100,0,0.2);flex-wrap:wrap;">
+        <span style="background:#c87030;color:white;border-radius:5px;padding:1px 7px;font-size:0.68rem;font-weight:700;white-space:nowrap;">Ses.${numSes}</span>
+        <span style="color:#e0a060;font-size:0.72rem;text-decoration:line-through;white-space:nowrap;">${fmtFechaCorta(f)}</span>
+        <span style="color:#888;font-size:0.68rem;">${razon}</span>
+        <input type="date" data-sesion="${numSes}" data-orig="${f}" class="fisio-fecha-override"
+          value="${f}"
+          style="flex:1;min-width:130px;padding:4px 8px;border-radius:7px;border:1.5px solid #c87030;background:#1a1000;color:#f0c070;font-size:0.78rem;font-family:'Lato',sans-serif;"
+          onchange="validarFechaOverride(this)">
+      </div>`;
+    }
+    return null;
+  }).filter(Boolean);
+
+  const conflictoNote = conflictoRows.length > 0 ? `
+    <div style="margin-top:10px;background:rgba(200,100,0,0.13);border:1.5px solid #c87030;border-radius:10px;padding:10px 12px;">
+      <div style="color:#f0a040;font-size:0.72rem;font-weight:700;margin-bottom:8px;">⚠️ ${conflictoRows.length} sesión${conflictoRows.length>1?'es':''} en festivo o fin de semana — puedes cambiar la fecha:</div>
+      ${conflictoRows.join('')}
+      <div style="color:#888;font-size:0.65rem;margin-top:8px;">✏️ Cambia la fecha de cada sesión conflictiva antes de programar. Las demás sesiones se mantienen como están.</div>
+    </div>` : '';
+
+  prev.style.display = 'block';
+  prev.innerHTML = `
+    ${fechaWarn}
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px;">
+      <div><span style="color:#666;font-size:0.68rem;">SESIONES</span><br><strong style="color:#4a9e6b;font-size:1rem;">${desde} → ${hasta}</strong></div>
+      <div><span style="color:#666;font-size:0.68rem;">TOTAL A PROGRAMAR</span><br><strong style="color:#4a9e6b;font-size:1rem;">${cuantas} sesiones</strong></div>
+      <div><span style="color:#666;font-size:0.68rem;">PRIMERA SESIÓN</span><br><strong style="color:#ddd;">${primera}</strong></div>
+      <div><span style="color:#666;font-size:0.68rem;">ÚLTIMA SESIÓN</span><br><strong style="color:#ddd;">${ultima}</strong></div>
+    </div>
+    <div style="margin-bottom:4px;"><span style="color:#666;font-size:0.68rem;">HITOS DE REVISIÓN MÉDICA:</span></div>
+    <div style="display:flex;gap:5px;flex-wrap:wrap;">${hitosStr}</div>
+    <div style="margin-top:8px;color:#666;font-size:0.7rem;">📅 Días elegidos: <strong style="color:#4a9e6b;">${diasNombres}</strong>.</div>
+    ${conflictoNote}
+  `;
+}
+
+function togglePlanificador(){
+  const bloque = document.getElementById('planificador-bloque');
+  const icon = document.getElementById('planificador-toggle-icon');
+  if(!bloque) return;
+  const open = bloque.style.display === 'none';
+  bloque.style.display = open ? 'block' : 'none';
+  if(icon) icon.textContent = open ? '▼' : '▶';
+}
+
+function agregarUnaSesion(){
+  if(!fisioPacId || !pacientes[fisioPacId]) return alert('Selecciona un paciente registrado.');
+  const fecha  = document.getElementById('fisio-fecha').value;
+  const hora   = document.getElementById('fisio-hora').value;
+  const prof   = document.getElementById('fisio-profesional').value;
+  const numSes = parseInt(document.getElementById('fisio-sesion-desde').value) || 1;
+
+  if(!fecha) return alert('Selecciona una fecha.');
+  if(!prof)  return alert('Agrega un profesional primero.');
+  if(numSes < 1 || numSes > 38) return alert('El número de sesión debe estar entre 1 y 38.');
+
+  // Aviso si es fin de semana o festivo
+  if(isWeekend(fecha) || isFestivo(fecha)){
+    const motivo = isFestivo(fecha) ? `festivo: ${getFestivoName(fecha)}` : 'fin de semana';
+    if(!confirm(`⚠️ El día elegido es ${motivo}.\n¿Deseas agregar la sesión igualmente?`)) return;
+  }
+
+  // ── Comprobar sobrecarga semanal por paciente ──
+  const lunesSem = getLuneSemana(fecha);
+  const domSem   = localDateStr(new Date(new Date(lunesSem+'T00:00:00').setDate(new Date(lunesSem+'T00:00:00').getDate()+6)));
+  const sesionesMismaSemana = Object.values(citasFisio).filter(s =>
+    s.pacId === fisioPacId && s.fecha >= lunesSem && s.fecha <= domSem
+  );
+  if(sesionesMismaSemana.length >= 3){
+    const totalResultante = sesionesMismaSemana.length + 1;
+    const fechasSem = sesionesMismaSemana.map(s => `${fmtFechaCorta(s.fecha)} (Ses.${s.sesion})`).join(', ');
+    const pacNombreCheck = pacientes[fisioPacId].nombre;
+    if(!confirm(
+      `⚠️ SOBRECARGA SEMANAL — ${pacNombreCheck}\n\n` +
+      `Ya tiene ${sesionesMismaSemana.length} sesión${sesionesMismaSemana.length>1?'es':''} esta semana:\n  ${fechasSem}\n\n` +
+      `Añadir esta sesión resultaría en ${totalResultante} sesiones en la semana del ${fmtFechaCorta(lunesSem)}.\n` +
+      `Lo recomendado es un máximo de 3 por semana por paciente.\n\n¿Deseas agregarla igualmente?`
+    )) return;
+  }
+
+  const pacNombre = pacientes[fisioPacId].nombre;
+  const key = `fisio|${fecha}|${hora}|${uid()}`;
+  citasFisio[key] = {
+    pacId: fisioPacId,
+    nombre: pacNombre,
+    fecha, hora,
+    profesional: prof,
+    asistencia: 'pendiente',
+    sesion: numSes,
+    esMilestone: [10,20,30,38].includes(numSes)
+  };
+  save();
+  selectedDateFisio = fecha;
+  renderDateUIFisio();
+  renderScheduleFisio();
+
+  // Avanzar número de sesión automáticamente
+  document.getElementById('fisio-sesion-desde').value = Math.min(numSes + 1, 38);
+
+  // Limpiar solo paciente si llegó a la 38
+  if(numSes >= 38){
+    document.getElementById('fisio-buscar').value = '';
+    document.getElementById('fisio-paciente-info').style.display = 'none';
+    fisioPacId = null;
+    alert(`✅ Sesión ${numSes} agregada para ${pacNombre}. ¡Ciclo completo!`);
+  } else {
+    alert(`✅ Sesión ${numSes} agregada para ${pacNombre}.`);
+  }
+}
+
+function validarFechaOverride(input){
+  const f = input.value;
+  if(!f) return;
+  const warn = input.parentElement.querySelector('.override-warn');
+  let msg = '';
+  if(isWeekend(f)){
+    const dow = new Date(f+'T00:00:00').getDay();
+    msg = `⚠️ ${dow===6?'Sábado':'Domingo'}`;
+  } else if(isFestivo(f)){
+    msg = `⚠️ Festivo: ${getFestivoName(f)}`;
+  }
+  if(warn){ warn.textContent = msg; warn.style.display = msg ? 'inline' : 'none'; }
+  else if(msg){
+    const sp = document.createElement('span');
+    sp.className = 'override-warn';
+    sp.style.cssText = 'color:#f0a040;font-size:0.65rem;display:inline;';
+    sp.textContent = msg;
+    input.parentElement.appendChild(sp);
+  }
+}
+
+function getOverrideFechas(){
+  // Devuelve mapa {numSesion: fechaOverride} para las sesiones con fecha cambiada
+  const overrides = {};
+  document.querySelectorAll('.fisio-fecha-override').forEach(inp => {
+    const numSes = parseInt(inp.dataset.sesion);
+    if(inp.value && inp.value !== inp.dataset.orig){
+      overrides[numSes] = inp.value;
+    }
+  });
+  return overrides;
+}
+
+function agregarCitaFisio(){
+  if(!fisioPacId || !pacientes[fisioPacId]) return alert('Selecciona un paciente registrado.');
+  const fecha   = document.getElementById('fisio-fecha').value;
+  const hora    = document.getElementById('fisio-hora').value;
+  const prof    = document.getElementById('fisio-profesional').value;
+  const desde   = parseInt(document.getElementById('fisio-sesion-cuantas-desde')?.value) || 1;
+  const cuantas = parseInt(document.getElementById('fisio-sesion-cuantas')?.value) || 1;
+  const diasSel = getSelectedDias();
+
+  if(!fecha)  return alert('Selecciona la fecha de inicio.');
+  if(!prof)   return alert('Agrega un profesional primero.');
+  if(diasSel.length === 0) return alert('❌ Selecciona al menos un día de la semana para las sesiones.');
+  if(desde < 1 || desde > 38) return alert('La sesión inicial debe estar entre 1 y 38.');
+  if(cuantas < 1) return alert('Indica al menos 1 sesión a programar.');
+  const hasta = desde + cuantas - 1;
+  if(hasta > 38) return alert(`Con sesión inicial ${desde} y ${cuantas} sesiones llegas a la ${hasta}, que supera el máximo de 38.`);
+
+  const fechas    = calcFisioDates(fecha, desde, cuantas, diasSel);
+  const pacNombre = pacientes[fisioPacId].nombre;
+
+  // Recoger fechas corregidas desde el preview (si las hay)
+  const overrides = getOverrideFechas();
+
+  // Aplicar overrides al array de fechas
+  const fechasFinales = fechas.map((f, i) => {
+    const numSes = desde + i;
+    return overrides[numSes] || f;
+  });
+
+  // Si aún quedan conflictos sin corregir, avisar pero no bloquear
+  const conflictosRestantes = fechasFinales.map((f, i) => {
+    if((isFestivo(f) || isWeekend(f)) && !overrides[desde+i]){
+      return `• Ses.${desde+i} — ${fmtFechaCorta(f)}`;
+    }
+    return null;
+  }).filter(Boolean);
+
+  if(conflictosRestantes.length > 0){
+    const msg = `⚠️ ${conflictosRestantes.length} sesión${conflictosRestantes.length>1?'es':''} siguen en festivo o fin de semana:\n\n${conflictosRestantes.join('\n')}\n\n¿Programarlas igualmente?`;
+    if(!confirm(msg)) return;
+  }
+
+  fechasFinales.forEach((f, i) => {
+    const numSesion = desde + i;
+    const key = `fisio|${f}|${hora}|${uid()}`;
+    citasFisio[key] = {
+      pacId:       fisioPacId,
+      nombre:      pacNombre,
+      fecha:       f,
+      hora,
+      profesional: prof,
+      asistencia:  'pendiente',
+      sesion:      numSesion,
+      esMilestone: [10, 20, 30, 38].includes(numSesion)
+    };
+  });
+
+  save();
+  selectedDateFisio = fecha;
+  renderDateUIFisio();
+  renderScheduleFisio();
+
+  // Reset form
+  document.getElementById('fisio-buscar').value = '';
+  document.getElementById('fisio-paciente-info').style.display = 'none';
+  const _sDesde = document.getElementById('fisio-sesion-desde'); if(_sDesde) _sDesde.value='1';
+  const _sCDesde = document.getElementById('fisio-sesion-cuantas-desde'); if(_sCDesde) _sCDesde.value='1';
+  const _sCuantas = document.getElementById('fisio-sesion-cuantas'); if(_sCuantas) _sCuantas.value='38';
+  const _sPrev = document.getElementById('fisio-preview'); if(_sPrev) _sPrev.style.display='none';
+  fisioPacId = null;
+
+  const hitos = [10,20,30,38].filter(h => h >= desde && h <= hasta);
+  const nOverrides = Object.keys(overrides).length;
+  alert(
+    `✅ ${cuantas} sesiones programadas para ${pacNombre}\n` +
+    `   Desde sesión ${desde} hasta sesión ${hasta}\n` +
+    `   Primera: ${fmtFechaCorta(fechasFinales[0])}  ·  Última: ${fmtFechaCorta(fechasFinales[fechasFinales.length-1])}\n` +
+    (nOverrides ? `\n✏️ ${nOverrides} fecha${nOverrides>1?'s':''} ajustada${nOverrides>1?'s':''} manualmente` : '') +
+    (hitos.length ? `\n⭐ Hitos de revisión en sesiones: ${hitos.join(', ')}` : '')
+  );
+}
+
+function renderScheduleFisio(){
+  const el=document.getElementById('fisio-schedule-grid');
+  const slots=getSlots();
+  const dayKeys=Object.entries(citasFisio).filter(([k,c])=>c.fecha===selectedDateFisio);
+  const byHora={};
+  dayKeys.forEach(([k,c])=>{
+    if(!byHora[c.hora]) byHora[c.hora]=[];
+    byHora[c.hora].push({...c,key:k});
+  });
+  el.innerHTML=slots.map(hora=>{
+    const citas=byHora[hora]||[];
+    const slotFisio=(c)=>c?`
+      <div class="slot-fisio-wrap ${c.esMilestone?'slot-fisio-hito':'slot-fisio-normal'}">
+        <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;">
+          ${c.sesion?`<span class="session-num">Ses. ${c.sesion}</span>`:''}
+          <span class="slot-name" style="color:${c.esMilestone?'#f0c040':'var(--green)'};">💪 ${c.nombre}</span>
+          ${c.esMilestone?`<span class="session-milestone">⭐ Hito ${c.sesion}</span>`:''}
+        </div>
+        <div class="slot-sub">👩‍⚕️ ${c.profesional}</div>
+        ${c.esMilestone?`<div class="slot-milestone-banner">⭐ Sesión ${c.sesion} — Revisión médica recomendada</div>`:''}
+        <div class="slot-actions">
+          <button class="attend-btn ${c.asistencia==='asistio'?'asistio':'inactive'}" onclick="marcarAsistFisio('${c.key}','asistio')">✅</button>
+          <button class="attend-btn ${c.asistencia==='no_asistio'?'no-asistio':'inactive'}" onclick="marcarAsistFisio('${c.key}','no_asistio')">❌</button>
+          <button class="btn btn-sm btn-edit" onclick="abrirEditFisio('${c.key}')">✏️</button>
+          <button class="btn btn-sm btn-danger" onclick="eliminarCitaFisio('${c.key}')">✕</button>
+        </div>
+      </div>`:`
+      <div style="flex:1;min-width:0;border:1.5px dashed #b0dfc8;border-radius:10px;padding:8px 10px;background:#f4fdf9;cursor:pointer;" onclick="quickAddFisio('${hora}')">
+        <div class="slot-empty-hint" style="color:#7abf9a;">+ Disponible</div>
+      </div>`;
+    return `<div class="time-slot">
+      <div class="time-label">${hora}</div>
+      <div style="display:flex;gap:6px;flex:1;">${slotFisio(citas[0]||null)}${slotFisio(citas[1]||null)}</div>
+    </div>`;
+  }).join('');
+}
+function marcarAsistFisio(key,val){
+  if(!citasFisio[key]) return;
+  citasFisio[key].asistencia=citasFisio[key].asistencia===val?'pendiente':val;
+  save();renderScheduleFisio();
+}
+function eliminarCitaFisio(key){
+  if(!confirm(`¿Eliminar sesión de ${citasFisio[key].nombre}?`)) return;
+  delete citasFisio[key];save();renderScheduleFisio();
+}
+function quickAddFisio(hora){
+  document.getElementById('fisio-fecha').value=selectedDateFisio;
+  document.getElementById('fisio-hora').value=hora;
+  document.getElementById('fisio-buscar').focus();
+}
+function abrirEditFisio(key){
+  const c=citasFisio[key];
+  document.getElementById('ef-key').value=key;
+  populateProfsFisio('ef-profesional',c.profesional);
+  document.getElementById('ef-fecha').value=c.fecha||'';
+  populateHora('ef-hora');
+  document.getElementById('ef-hora').value=c.hora||'';
+  document.getElementById('ef-asistencia').value=c.asistencia||'pendiente';
+  document.getElementById('ef-festivo-warn').style.display='none';
+  document.getElementById('modal-edit-fisio').classList.add('open');
+}
+function checkEfFestivo(){
+  const f=document.getElementById('ef-fecha').value;
+  const warn=document.getElementById('ef-festivo-warn');
+  warn.style.display=(f&&isFestivo(f))?'block':'none';
+}
+function guardarEditFisio(){
+  const key=document.getElementById('ef-key').value;
+  const newFecha=document.getElementById('ef-fecha').value;
+  const newHora=document.getElementById('ef-hora').value;
+  if(newFecha && isWeekend(newFecha)){
+    const dow=new Date(newFecha+'T00:00:00').getDay();
+    if(!confirm(`⚠️ El día elegido es ${dow===6?'sábado':'domingo'}. ¿Confirmas el cambio?`)) return;
+  }
+  if(newFecha && isFestivo(newFecha)){
+    if(!confirm(`⚠️ ${fmtFechaCorta(newFecha)} es festivo: ${getFestivoName(newFecha)}. ¿Confirmas el cambio?`)) return;
+  }
+  citasFisio[key].profesional=document.getElementById('ef-profesional').value;
+  if(newFecha) citasFisio[key].fecha=newFecha;
+  if(newHora)  citasFisio[key].hora=newHora;
+  citasFisio[key].asistencia=document.getElementById('ef-asistencia').value;
+  save();cerrarModal('modal-edit-fisio');renderScheduleFisio();
+}
+
+// DATE FISIO
+function irHoyFisio(){
+  let ds=todayStr();
+  while(isNonWorkday(ds)){
+    const d=new Date(ds+'T00:00:00');d.setDate(d.getDate()+1);
+    ds=localDateStr(d);
+  }
+  selectedDateFisio=ds;
+  renderDateUIFisio();renderScheduleFisio();
+}
+function cambiarFechaFisio(v){if(v){selectedDateFisio=v;renderDateUIFisio();renderScheduleFisio();}}
+function renderDateUIFisio(){
+  document.getElementById('fisio-fecha-nav').value=selectedDateFisio;
+  document.getElementById('fisio-fecha-badge').textContent=fmtFecha(selectedDateFisio);
+  renderWeekTabsFisio();
+}
+function renderWeekTabsFisio(){
+  const base=new Date(selectedDateFisio+'T00:00:00');
+  const dow=base.getDay();
+  const monday=new Date(base);monday.setDate(base.getDate()-(dow===0?6:dow-1));
+  let html='';
+  for(let i=0;i<7;i++){
+    const d=new Date(monday);d.setDate(monday.getDate()+i);
+    const ds=localDateStr(d);
+    const wk=d.getDay()===0||d.getDay()===6;
+    const fest=isFestivo(ds);
+    let cls=`day-tab ${ds===selectedDateFisio?'active':''}`;
+    let action='';
+    if(wk){cls+=' weekend';action=`alert('La clínica no trabaja los sábados ni domingos.')`;}
+    else if(fest){cls+=' festivo';action=`alert('Día festivo: '+getFestivoName('${ds}'))`;}
+    else{action=`selectDateFisio('${ds}')`;}
+    html+=`<button class="${cls}" onclick="${action}" title="${fest?getFestivoName(ds):''}">${DAYS_ES[d.getDay()].slice(0,3)} ${d.getDate()}${fest?' 🎉':''}</button>`;
+  }
+  document.getElementById('fisio-day-tabs').innerHTML=html;
+  // Banner festivo
+  const bn=document.getElementById('fisio-holiday-banner');
+  const fn=getFestivoName(selectedDateFisio);
+  if(fn){bn.style.display='block';document.getElementById('fisio-holiday-name').textContent=fn;}
+  else{bn.style.display='none';}
+}
+function selectDateFisio(d){selectedDateFisio=d;renderDateUIFisio();renderScheduleFisio();}
+
+// ══════════════════════════════════════════
+// HISTORIAL
+// ══════════════════════════════════════════
+function renderHistStats(){
+  const totalPacs=Object.keys(pacientes).length;
+  const totalMed=Object.keys(citasMed).length;
+  const totalFisio=Object.keys(citasFisio).length;
+  const asistMed=Object.values(citasMed).filter(c=>c.asistencia==='asistio').length;
+  const asistFisio=Object.values(citasFisio).filter(c=>c.asistencia==='asistio').length;
+  document.getElementById('hist-stats').innerHTML=`
+    <div class="stat-card"><div class="stat-num">${totalPacs}</div><div class="stat-label">Pacientes</div></div>
+    <div class="stat-card"><div class="stat-num" style="color:var(--blue)">${totalMed}</div><div class="stat-label">Citas Médicas</div></div>
+    <div class="stat-card"><div class="stat-num" style="color:var(--green)">${totalFisio}</div><div class="stat-label">Sesiones Fisio</div></div>
+    <div class="stat-card"><div class="stat-num" style="color:var(--green)">${asistMed+asistFisio}</div><div class="stat-label">Asistencias</div></div>
+  `;
+}
+
+function renderHistorial(){
+  const q=(document.getElementById('hist-buscar').value||'').toLowerCase();
+  const lista=document.getElementById('hist-lista');
+  const empty=document.getElementById('hist-empty');
+  let pacs=Object.values(pacientes).filter(p=>!q||p.nombre.toLowerCase().includes(q)||(p.dni&&p.dni.toLowerCase().includes(q)));
+  pacs.sort((a,b)=>a.nombre.localeCompare(b.nombre));
+  if(!pacs.length){lista.innerHTML='';empty.style.display='block';return;}
+  empty.style.display='none';
+
+  lista.innerHTML=pacs.map((p,i)=>{
+    const fisios=Object.entries(citasFisio).filter(([k,c])=>c.pacId===p.id).map(([k,c])=>({...c,key:k})).sort((a,b)=>(a.sesion||0)-(b.sesion||0));
+    const meds=Object.entries(citasMed).filter(([k,c])=>c.pacId===p.id).map(([k,c])=>({...c,key:k})).sort((a,b)=>b.fecha.localeCompare(a.fecha));
+    const cardId='hpc-'+i;
+
+    const totalSesiones=fisios.length;
+    const asistidas=fisios.filter(c=>c.asistencia==='asistio').length;
+    const pct=Math.round((totalSesiones/38)*100);
+    const pctAsist=Math.round((asistidas/38)*100);
+
+    // 38 cuadraditos de sesiones
+    let sesChips='';
+    for(let s=1;s<=38;s++){
+      const ses=fisios.find(c=>c.sesion===s);
+      const esMilestone=[10,20,30,38].includes(s);
+      let bg,title;
+      if(!ses){
+        bg=esMilestone?'#3a2e00':'#e8e8e8';
+        title=`Ses.${s}${esMilestone?' ⭐':''} — sin programar`;
+      } else if(ses.asistencia==='asistio'){
+        bg=esMilestone?'#c8a000':'#2e7d4f';
+        title=`Ses.${s} — ${fmtFechaCorta(ses.fecha)} ✅`;
+      } else if(ses.asistencia==='no_asistio'){
+        bg='#c0392b';
+        title=`Ses.${s} — ${fmtFechaCorta(ses.fecha)} ❌`;
+      } else {
+        bg=esMilestone?'#8a6a00':'#7abf9a';
+        title=`Ses.${s} — ${fmtFechaCorta(ses.fecha)} ⏳`;
+      }
+      const border=esMilestone?'2px solid #f0c040':'none';
+      sesChips+=`<div title="${title}" style="width:14px;height:14px;border-radius:3px;background:${bg};border:${border};flex-shrink:0;cursor:default;"></div>`;
+    }
+
+    const proximaSes=fisios.find(c=>c.asistencia==='pendiente');
+
+    return `<div class="hist-patient-card">
+      <div class="hist-patient-header" onclick="toggleHist('${cardId}')">
+        <div class="hist-patient-avatar">${getInitials(p.nombre)}</div>
+        <div style="flex:1;min-width:0;">
+          <div class="hist-patient-name">${p.nombre}</div>
+          <div class="hist-patient-meta">
+            ${p.dni?'DNI: '+p.dni+'&nbsp;&nbsp;':''}${p.telefono?'📞 '+p.telefono:''}
+            ${p.abogado?'<br>⚖️ '+p.abogado:''}${p.siniestro?'&nbsp;·&nbsp;📄 '+fmtFechaCorta(p.siniestro):''}
+          </div>
+          <div style="margin-top:5px;display:flex;align-items:center;gap:7px;">
+            <div style="flex:1;max-width:180px;background:#ddd;border-radius:20px;height:7px;overflow:hidden;position:relative;">
+              <div style="width:${pct}%;background:rgba(74,158,107,0.35);height:100%;border-radius:20px;position:absolute;left:0;top:0;"></div>
+              <div style="width:${pctAsist}%;background:linear-gradient(90deg,#2e7d4f,#1a5c38);height:100%;border-radius:20px;position:absolute;left:0;top:0;"></div>
+            </div>
+            <span style="font-size:0.68rem;font-weight:700;color:var(--green);white-space:nowrap;">${totalSesiones}/38</span>
+            ${asistidas>0?`<span style="font-size:0.65rem;color:#888;">✅${asistidas}</span>`:''}
+          </div>
+        </div>
+        <span class="hist-chevron" id="chev-${cardId}">▶</span>
+      </div>
+      <div class="hist-patient-body" id="${cardId}">
+
+        <div style="margin-bottom:16px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+            <span style="font-size:0.71rem;font-weight:700;color:var(--green);text-transform:uppercase;letter-spacing:0.5px;">💪 Progreso Fisioterapia</span>
+            <span style="font-size:0.78rem;font-weight:700;color:var(--green);">${totalSesiones}/38 · ✅${asistidas}</span>
+          </div>
+          <div style="background:#e8e8e8;border-radius:20px;height:14px;overflow:hidden;margin-bottom:10px;position:relative;">
+            <div style="width:${pct}%;background:rgba(74,158,107,0.3);height:100%;border-radius:20px;position:absolute;left:0;top:0;"></div>
+            <div style="width:${pctAsist}%;background:linear-gradient(90deg,#2e7d4f,#1a5c38);height:100%;border-radius:20px;position:absolute;left:0;top:0;"></div>
+            <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:0.62rem;font-weight:700;color:white;text-shadow:0 1px 2px rgba(0,0,0,0.4);">${pctAsist}%</div>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:3px;margin-bottom:10px;">${sesChips}</div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;font-size:0.67rem;color:#888;margin-bottom:8px;">
+            <span><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:#2e7d4f;margin-right:3px;vertical-align:middle;"></span>Asistió</span>
+            <span><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:#7abf9a;margin-right:3px;vertical-align:middle;"></span>Programada</span>
+            <span><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:#c0392b;margin-right:3px;vertical-align:middle;"></span>No asistió</span>
+            <span><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:#e8e8e8;border:1px solid #ccc;margin-right:3px;vertical-align:middle;"></span>Sin programar</span>
+            <span><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:#c8a000;margin-right:3px;vertical-align:middle;"></span>Hito ⭐</span>
+          </div>
+          ${proximaSes?`<div style="background:var(--green-soft);border:1px solid #a0ccb4;border-radius:9px;padding:7px 12px;font-size:0.78rem;color:var(--green);">
+            📅 Próxima sesión: <strong>Ses.${proximaSes.sesion} — ${fmtFecha(proximaSes.fecha)} · ${proximaSes.hora}</strong>
+          </div>`:(totalSesiones===0?'<div style="font-size:0.77rem;color:#aaa;">Sin sesiones programadas todavía.</div>':'')}
+        </div>
+
+        ${meds.length?`<div>
+          <div style="font-size:0.71rem;font-weight:700;color:var(--blue);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:6px;">🦴 Citas Médicas (${meds.length})</div>
+          ${meds.map(c=>`<div style="display:flex;align-items:center;gap:8px;padding:6px 10px;background:var(--blue-soft);border-radius:9px;margin-bottom:4px;font-size:0.78rem;flex-wrap:wrap;">
+            <span style="color:var(--blue);font-weight:700;">${fmtFechaCorta(c.fecha)}</span>
+            <span style="color:#555;">${c.hora}</span>
+            ${tipoBadge(c.tipo)}
+            ${c.doctor?`<span style="color:#777;font-size:0.72rem;">👨‍⚕️ ${c.doctor}</span>`:''}
+            ${c.notas?`<span style="color:#999;font-size:0.71rem;font-style:italic;">📝 ${c.notas}</span>`:''}
+            <span style="margin-left:auto;">${asistBadge(c.asistencia||'pendiente')}</span>
+          </div>`).join('')}
+        </div>`:''}
+
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function toggleHist(id){
+  const body=document.getElementById(id);
+  const chev=document.getElementById('chev-'+id);
+  body.classList.toggle('open');
+  if(chev) chev.style.transform=body.classList.contains('open')?'rotate(90deg)':'';
+}
+
+// ══════════════════════════════════════════
+// MODAL
+// ══════════════════════════════════════════
+function cerrarModal(id){document.getElementById(id).classList.remove('open');}
+document.querySelectorAll('.modal-overlay').forEach(m=>{
+  m.addEventListener('click',function(e){if(e.target===this)cerrarModal(this.id);});
+});
+
+// ══════════════════════════════════════════
+// PLANIFICADOR DE SESIONES — MÓDULO INDEPENDIENTE
+// Tiene su propio registro de pacientes y sesiones,
+// completamente separado del historial y otras páginas.
+// ══════════════════════════════════════════
+
+const KEY_PLAN_PACS = 'plan_pacientes';      // pacientes propios del planificador
+const KEY_PLAN_SESS = 'plan_sesiones';       // sesiones programadas propias
+
+let planPacientes  = JSON.parse(localStorage.getItem(KEY_PLAN_PACS) || '{}');
+let planSesiones   = JSON.parse(localStorage.getItem(KEY_PLAN_SESS) || '{}');
+
+function savePlan(){
+  localStorage.setItem(KEY_PLAN_PACS, JSON.stringify(planPacientes));
+  localStorage.setItem(KEY_PLAN_SESS, JSON.stringify(planSesiones));
+}
+
+// ── Sub-tabs del Planificador ──
+function planShowTab(tab){
+  ['nuevo','registro'].forEach(t=>{
+    document.getElementById('plantab-content-'+t).style.display = t===tab ? '' : 'none';
+    const btn = document.getElementById('plantab-'+t);
+    if(btn){
+      btn.style.background = t===tab ? '#fff' : '#f0f2f0';
+      btn.style.color      = t===tab ? '#1a5c38' : '#555';
+    }
+  });
+  if(tab==='registro')  { planRenderSesiones(); planRenderSesCalendario(); planFillMesFiltro(); }
+}
+
+// ── Registro de pacientes del planificador ──
+function planRegistrarPaciente(){
+  const nombre = document.getElementById('planreg-nombre').value.trim();
+  if(!nombre) return alert('El nombre completo es obligatorio.');
+  const dni      = document.getElementById('planreg-dni').value.trim();
+  const telefono = document.getElementById('planreg-telefono').value.trim();
+  const notas    = document.getElementById('planreg-notas').value.trim();
+  const id = uid();
+  planPacientes[id] = {id, nombre, dni, telefono, notas, fechaReg: todayStr()};
+  savePlan();
+  document.getElementById('planreg-success-nombre').textContent = nombre + (dni?' — DNI: '+dni:'');
+  document.getElementById('planreg-success').classList.add('show');
+  ['planreg-nombre','planreg-dni','planreg-telefono','planreg-notas'].forEach(x=>document.getElementById(x).value='');
+  planRenderListaPacientes();
+}
+
+function planRenderListaPacientes(){
+  const q = (document.getElementById('planreg-buscar')?.value||'').toLowerCase();
+  const lista = document.getElementById('planreg-lista');
+  const empty = document.getElementById('planreg-empty');
+  let pacs = Object.values(planPacientes).filter(p=>!q||p.nombre.toLowerCase().includes(q)||(p.dni&&p.dni.toLowerCase().includes(q)));
+  pacs.sort((a,b)=>a.nombre.localeCompare(b.nombre));
+  if(!pacs.length){ lista.innerHTML=''; empty.style.display='block'; return; }
+  empty.style.display='none';
+  lista.innerHTML = pacs.map(p=>{
+    const nSes = Object.values(planSesiones).filter(s=>s.pacId===p.id).length;
+    return `<div style="display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--pink-soft);">
+      <div style="width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--pink-deep),var(--rose-dark));display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:0.85rem;flex-shrink:0;">${getInitials(p.nombre)}</div>
+      <div style="flex:1;min-width:0;">
+        <div style="font-weight:700;font-size:0.9rem;color:var(--rose-dark);">${p.nombre}</div>
+        <div style="font-size:0.73rem;color:var(--text-light);">${p.dni?'DNI: '+p.dni+' · ':''}${p.telefono?'📞 '+p.telefono:''}</div>
+        <div style="margin-top:3px;">
+          ${nSes?`<span class="info-pill green">📅 ${nSes} sesión${nSes!==1?'es':''} plan.</span>`:''}
+        </div>
+      </div>
+      <div style="display:flex;gap:4px;">
+        <button class="btn btn-sm btn-danger" onclick="planEliminarPac('${p.id}')">✕</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function planEliminarPac(id){
+  const p = planPacientes[id];
+  if(!confirm(`¿Eliminar a "${p.nombre}" del planificador y sus sesiones?`)) return;
+  delete planPacientes[id];
+  for(const k in planSesiones) if(planSesiones[k].pacId===id) delete planSesiones[k];
+  savePlan();
+  planRenderListaPacientes();
+}
+
+// ── Autocomplete del planificador — usa el registro principal de pacientes ──
+function planAcBuscar(){
+  const q = (document.getElementById('plan-buscar').value||'').toLowerCase().trim();
+  const list = document.getElementById('plan-ac-list');
+  if(!q){ list.classList.remove('open'); return; }
+  const matches = Object.values(pacientes).filter(p=>p.nombre.toLowerCase().includes(q)).slice(0,8);
+  if(!matches.length){ list.classList.remove('open'); return; }
+  list.innerHTML = matches.map(p=>`
+    <div class="autocomplete-item" onclick="planSeleccionarPacienteLocal('${p.id}')">
+      <div>
+        <div class="ac-name">🌸 ${p.nombre}</div>
+        <div class="ac-sub">${p.dni?'DNI: '+p.dni+' · ':''}${p.telefono?'📞 '+p.telefono:''}</div>
+      </div>
+    </div>`).join('');
+  list.classList.add('open');
+}
+
+function planSeleccionarPacienteLocal(id){
+  planPacId = id;
+  const p = pacientes[id];
+  document.getElementById('plan-buscar').value = p.nombre;
+  document.getElementById('plan-ac-list').classList.remove('open');
+  const info = document.getElementById('plan-paciente-info');
+  info.style.display = 'block';
+  info.innerHTML = `<strong>${p.nombre}</strong>${p.dni?' · DNI: '+p.dni:''}${p.telefono?' · 📞 '+p.telefono:''}${p.abogado?'<br>⚖️ '+p.abogado:''}`;
+}
+
+// ── Sesiones programadas: render lista ──
+function planRenderSesiones(){
+  const q    = (document.getElementById('planses-buscar')?.value||'').toLowerCase();
+  const mes  = document.getElementById('planses-filtro-mes')?.value||'';
+  const filtroPacId = document.getElementById('planses-filtro-pac')?.value||'';
+  const lista = document.getElementById('planses-lista');
+  const empty = document.getElementById('planses-empty');
+
+  let grps = {}; // pacId → {pac, sesiones[]}
+  Object.values(planSesiones).forEach(s=>{
+    if(filtroPacId && s.pacId !== filtroPacId) return;
+    if(q && !( (pacientes[s.pacId]?.nombre||s.nombre||'').toLowerCase().includes(q) )) return;
+    if(mes && !s.fecha.startsWith(mes)) return;
+    if(!grps[s.pacId]) grps[s.pacId] = {pac: pacientes[s.pacId]||{nombre:s.nombre||'Desconocido'}, sesiones:[]};
+    grps[s.pacId].sesiones.push(s);
+  });
+
+  const grupos = Object.values(grps);
+  if(!grupos.length){ lista.innerHTML=''; empty.style.display='block'; return; }
+  empty.style.display='none';
+
+  lista.innerHTML = grupos.map(g=>{
+    g.sesiones.sort((a,b)=>a.sesion-b.sesion);
+    const total = g.sesiones.length;
+    const asist = g.sesiones.filter(s=>s.asistencia==='asistio').length;
+    const pct   = total ? Math.round(asist/total*100) : 0;
+    const pacId = Object.keys(pacientes).find(id=>pacientes[id]===g.pac) || Object.values(planSesiones).find(s=>s.nombre===g.pac.nombre)?.pacId || '';
+    return `<div class="hist-patient-card" style="margin-bottom:14px;">
+      <div class="hist-patient-header" style="cursor:default;" onclick="">
+        <div class="hist-patient-avatar" style="cursor:pointer;" onclick="planToggleBody(this)">${getInitials(g.pac.nombre)}</div>
+        <div style="flex:1;cursor:pointer;" onclick="planToggleBody(this)">
+          <div class="hist-patient-name">${g.pac.nombre}</div>
+          <div class="hist-patient-meta">${total} sesiones · ${asist} asistidas (${pct}%)</div>
+        </div>
+        <button onclick="planEliminarPacienteSesiones('${pacId}','${g.pac.nombre.replace(/'/g,"\\'")}')" style="background:#fdf0f0;color:#c0392b;border:1px solid #e8b0b0;border-radius:9px;padding:6px 11px;font-size:0.75rem;font-weight:700;cursor:pointer;white-space:nowrap;margin-right:8px;">🗑 Eliminar</button>
+        <div class="hist-chevron" style="cursor:pointer;" onclick="planToggleBody(this)">▶</div>
+      </div>
+      <div class="hist-patient-body">
+        <div class="table-scroll">
+          <table>
+            <thead><tr>
+              <th>Sesión</th><th>Fecha</th><th>Hora</th><th>Profesional</th><th>Asistencia</th><th></th>
+            </tr></thead>
+            <tbody>
+              ${g.sesiones.map(s=>`<tr>
+                <td><span class="session-num">Ses.${s.sesion}</span>${[10,20,30,38].includes(s.sesion)?'<span class="session-milestone">⭐ Hito</span>':''}</td>
+                <td>${fmtFechaCorta(s.fecha)}</td>
+                <td>${s.hora||'—'}</td>
+                <td>${s.profesional||'—'}</td>
+                <td>${asistBadge(s.asistencia||'pendiente')}</td>
+                <td>
+                  <select onchange="planCambiarAsist('${s.key}',this.value)" style="padding:3px 6px;border-radius:7px;font-size:0.72rem;border:1px solid #ccc;">
+                    <option value="pendiente" ${(s.asistencia||'pendiente')==='pendiente'?'selected':''}>⏳ Pendiente</option>
+                    <option value="asistio" ${s.asistencia==='asistio'?'selected':''}>✅ Asistió</option>
+                    <option value="no_asistio" ${s.asistencia==='no_asistio'?'selected':''}>❌ No asistió</option>
+                  </select>
+                  <button class="btn btn-sm btn-danger" style="margin-left:4px;" onclick="planEliminarSesion('${s.key}')">✕</button>
+                </td>
+              </tr>`).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function planCambiarAsist(key, val){
+  if(!planSesiones[key]) return;
+  planSesiones[key].asistencia = val;
+  savePlan();
+  planRenderSesiones();
+}
+
+function planEliminarSesion(key){
+  if(!confirm('¿Eliminar esta sesión?')) return;
+  delete planSesiones[key];
+  savePlan();
+  planRenderSesiones();
+  planRenderSesCalendario();
+}
+
+function planLimpiarSesiones(){
+  if(!confirm('¿Eliminar TODAS las sesiones del planificador?\n\nEsto solo afecta al Planificador. El historial y las citas de Fisioterapia no se modifican.')) return;
+  planSesiones = {};
+  savePlan();
+  planRenderSesiones();
+  planRenderSesCalendario();
+}
+
+function planEliminarPacienteSesiones(pacId, nombre){
+  if(!confirm('⚠️ ¿Estás seguro de que deseas eliminar todas las sesiones de:\n\n"' + nombre + '"\n\ndel Planificador?\n\nEsta acción no se puede deshacer. El historial no se modifica.')) return;
+  Object.keys(planSesiones).forEach(k => { if(planSesiones[k].pacId === pacId) delete planSesiones[k]; });
+  savePlan();
+  planRenderSesiones();
+  planRenderSesCalendario();
+  planFillMesFiltro();
+}
+
+function planFillMesFiltro(){
+  const sel = document.getElementById('planses-filtro-mes');
+  if(!sel) return;
+  const meses = [...new Set(Object.values(planSesiones).map(s=>s.fecha.slice(0,7)))].sort();
+  sel.innerHTML = `<option value="">Todos los meses</option>` +
+    meses.map(m=>{ const [y,mo]=m.split('-'); return `<option value="${m}">${['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'][parseInt(mo)-1]} ${y}</option>`; }).join('');
+
+  // Rellenar selector de pacientes con los que tienen sesiones
+  const selPac = document.getElementById('planses-filtro-pac');
+  if(!selPac) return;
+  const pacIds = [...new Set(Object.values(planSesiones).map(s=>s.pacId))];
+  const pacOpts = pacIds
+    .map(id => ({ id, nombre: (pacientes[id]?.nombre || planSesiones[Object.keys(planSesiones).find(k=>planSesiones[k].pacId===id)]?.nombre || 'Desconocido') }))
+    .sort((a,b)=>a.nombre.localeCompare(b.nombre));
+  const curVal = selPac.value;
+  selPac.innerHTML = `<option value="">— Todos los pacientes —</option>` +
+    pacOpts.map(p=>`<option value="${p.id}" ${p.id===curVal?'selected':''}>${p.nombre}</option>`).join('');
+}
+
+// ── Calendario de sesiones programadas ──
+let planSesMesActual = new Date();
+function planRenderSesCalendario(){
+  const wrap = document.getElementById('planses-calendario-wrap');
+  if(!wrap) return;
+  const year  = planSesMesActual.getFullYear();
+  const month = planSesMesActual.getMonth();
+
+  // Filtro paciente activo
+  const filtroPacId = document.getElementById('planses-filtro-pac')?.value || '';
+
+  const sesMap = {}; // fecha → [{...}]
+  Object.values(planSesiones).forEach(s=>{
+    if(filtroPacId && s.pacId !== filtroPacId) return; // filtrar
+    if(!sesMap[s.fecha]) sesMap[s.fecha]=[];
+    sesMap[s.fecha].push(s);
+  });
+
+  const firstDay = new Date(year,month,1);
+  const lastDay  = new Date(year,month+1,0);
+  let startDow = firstDay.getDay()-1; if(startDow<0) startDow=6;
+
+  const MESES_L = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+  const DIAS_C  = ['L','M','X','J','V','S','D'];
+
+  // Nombre del paciente filtrado para mostrarlo
+  const pacFiltradoNombre = filtroPacId ? (pacientes[filtroPacId]?.nombre || '?') : '';
+  const filtroBanner = filtroPacId
+    ? `<div style="background:#0d2e1a;border:1.5px solid #2e7d4f;border-radius:9px;padding:7px 12px;font-size:0.78rem;color:#a0e0b8;margin-bottom:10px;display:flex;align-items:center;gap:8px;">
+        👤 Mostrando sesiones de: <strong style="color:#4adf8f;">${pacFiltradoNombre}</strong>
+        <span style="margin-left:auto;font-size:0.7rem;color:#80c0a0;">${Object.keys(sesMap).length > 0 ? Object.values(sesMap).flat().length+' sesiones este mes' : 'Sin sesiones este mes'}</span>
+       </div>`
+    : '';
+
+  let html = `${filtroBanner}<div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
+    <button onclick="planSesMesCambiar(-1)" style="padding:5px 12px;border:1.5px solid #aaa;background:white;border-radius:8px;cursor:pointer;">‹</button>
+    <div style="font-family:'Playfair Display',serif;font-size:1rem;color:#111;flex:1;text-align:center;font-weight:600;">${MESES_L[month]} ${year}</div>
+    <button onclick="planSesMesCambiar(1)"  style="padding:5px 12px;border:1.5px solid #aaa;background:white;border-radius:8px;cursor:pointer;">›</button>
+    <button onclick="planSesMesActual=new Date();planSesMesActual.setDate(1);planRenderSesCalendario();" style="padding:4px 10px;border:1.5px solid #80b898;background:#f0f7f4;color:#1a5c38;border-radius:8px;cursor:pointer;font-size:0.76rem;font-weight:700;">Hoy</button>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;width:100%;">`;
+
+  DIAS_C.forEach((d,i)=>{
+    html+=`<div style="text-align:center;padding:4px 1px;font-size:0.65rem;font-weight:700;color:${i>=5?'#c87030':'#555'};text-transform:uppercase;">${d}</div>`;
+  });
+  for(let i=0;i<startDow;i++) html+=`<div style="aspect-ratio:1/1.1;border-radius:5px;background:#f0f0f0;opacity:0.4;"></div>`;
+
+  for(let d=1;d<=lastDay.getDate();d++){
+    const dt  = new Date(year,month,d);
+    const ds  = localDateStr(dt);
+    const dow = dt.getDay();
+    const esFinde = dow===0||dow===6;
+    const esFest  = isFestivo(ds);
+    const sItems  = sesMap[ds]||[];
+    const esHoy   = ds===todayStr();
+
+    let bg='#fafafa', border=esHoy?'#2e7d4f':'#e0e0e0', col='#333';
+    if(sItems.length){bg='#0d2e1a';border='#2e7d4f';col='#a0e0b8';}
+    if(esFest&&!sItems.length){bg='#fff8f0';border='#e0a060';col='#8a4000';}
+    if(esFinde&&!sItems.length){bg='#f5f5f8';border='#ccc';col='#999';}
+
+    // Si hay filtro de paciente, mostrar nº sesión; si no, primer apellido
+    const badges = sItems.slice(0,2).map(s=>{
+      const label = filtroPacId
+        ? `S${s.sesion}${[10,20,30,38].includes(s.sesion)?'⭐':''}`
+        : `${(pacientes[s.pacId]?.nombre||s.nombre||'?').split(' ')[0].slice(0,4)}`;
+      const badgeBg = s.asistencia==='asistio'?'#1a5c38':s.asistencia==='no_asistio'?'#c0392b':'#2e7d4f';
+      return `<div style="background:${badgeBg};color:white;border-radius:3px;padding:0 3px;font-size:0.5rem;font-weight:700;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;margin-top:1px;">${label}</div>`;
+    }).join('');
+    const extra = sItems.length>2?`<div style="font-size:0.48rem;color:#aaa;">+${sItems.length-2}</div>`:'';
+
+    html+=`<div style="aspect-ratio:1/1.1;border-radius:5px;background:${bg};border:1.5px solid ${border};padding:3px;box-sizing:border-box;overflow:hidden;cursor:default;">
+      <div style="font-size:0.72rem;font-weight:700;color:${col};line-height:1.1;">${d}</div>
+      ${badges}${extra}
+      ${esFest&&!sItems.length?`<div style="font-size:0.5rem;color:#e0a060;">🎉</div>`:''}
+    </div>`;
+  }
+
+  const total2 = startDow+lastDay.getDate();
+  const resto2 = total2%7;
+  if(resto2>0) for(let i=0;i<7-resto2;i++) html+=`<div style="aspect-ratio:1/1.1;border-radius:5px;background:#f0f0f0;opacity:0.4;"></div>`;
+  html+=`</div>`;
+  wrap.innerHTML = html;
+}
+
+function planSesMesCambiar(delta){
+  planSesMesActual.setMonth(planSesMesActual.getMonth()+delta);
+  planRenderSesCalendario();
+}
+
+// ══════════════════════════════════════════
+// PLANIFICADOR DE SESIONES — Lógica de calendario y programación
+// ══════════════════════════════════════════
+let planMesActual = new Date();
+let planFechasGeneradas = [];
+let planPacId = null;
+let planFechaInicio = null;
+
+function planInit(){
+  planMesActual = new Date();
+  planMesActual.setDate(1);
+  planSesMesActual = new Date();
+  planSesMesActual.setDate(1);
+  planFechaInicio = null;
+  planPacId = null;
+  populateProfsFisio('plan-profesional');
+  populateHora('plan-hora');
+  const fi = document.getElementById('plan-fecha-inicio');
+  if(fi) fi.value = '';
+  const ii = document.getElementById('plan-inicio-info');
+  if(ii) ii.textContent = 'Sin fecha de inicio — haz clic en un día del calendario';
+  planFechasGeneradas = [];
+  // Reset sub-tabs
+  planShowTab('nuevo');  renderPlanCalendario();
+  renderPlanConflictos();
+}
+
+function planFechaInicioChange(val){
+  if(!val) return;
+  planFechaInicio = val;
+  // Navegar al mes de la fecha seleccionada
+  const [y,m] = val.split('-').map(Number);
+  planMesActual = new Date(y, m-1, 1);
+  planActualizarCalendario();
+}
+
+function planSeleccionarDia(ds){
+  // Clic en día del calendario → establecer como fecha de inicio
+  if(isWeekend(ds)){
+    alert('La clínica no trabaja los sábados ni domingos. Selecciona un día laborable.');
+    return;
+  }
+  planFechaInicio = ds;
+  const fi = document.getElementById('plan-fecha-inicio');
+  if(fi) fi.value = ds;
+  planActualizarCalendario();
+}
+
+function planGetDiasSeleccionados(){
+  // Sin checkboxes: todos los días laborables (L-V) están disponibles para el aleatorio
+  return [1,2,3,4,5];
+}
+
+function planActualizarCalendario(){
+  const desde  = parseInt(document.getElementById('plan-desde')?.value) || 1;
+  const cuantas= parseInt(document.getElementById('plan-cuantas')?.value) || 38;
+  const dias   = planGetDiasSeleccionados();
+
+  // Actualizar info de fecha de inicio
+  const ii = document.getElementById('plan-inicio-info');
+  if(ii){
+    if(planFechaInicio){
+      const esFest = isFestivo(planFechaInicio);
+      const esFinde = isWeekend(planFechaInicio);
+      let warn = esFest ? ' ⚠️ festivo: '+getFestivoName(planFechaInicio) : esFinde ? ' ⚠️ fin de semana' : '';
+      ii.innerHTML = '📌 Inicio: <strong style="color:#2e7d4f;">' + fmtFecha(planFechaInicio) + '</strong>' + (warn ? '<span style="color:#c87030;">'+warn+'</span>' : '');
+    } else {
+      ii.textContent = 'Sin fecha de inicio — haz clic en un día del calendario';
+    }
+  }
+
+  if(!planFechaInicio){
+    planFechasGeneradas = [];
+    renderPlanCalendario();
+    renderPlanConflictos();
+    return;
+  }
+
+  const fechasCalc = calcFisioDates(planFechaInicio, desde, cuantas, dias);
+  planFechasGeneradas = fechasCalc.map((f,i)=>({
+    sesion: desde+i,
+    fecha: f,
+    festivo: isFestivo(f),
+    finde: isWeekend(f),
+    override: null
+  }));
+
+  // La fecha de inicio visual es la primera sesión generada real
+  const primeraFechaReal = fechasCalc.length > 0 ? fechasCalc[0] : planFechaInicio;
+  const fi2 = document.getElementById('plan-fecha-inicio');
+  if(fi2 && fi2.value !== primeraFechaReal) fi2.value = primeraFechaReal;
+  // Navegar al mes de la primera sesión
+  const [py,pm] = primeraFechaReal.split('-').map(Number);
+  planMesActual = new Date(py, pm-1, 1);
+  // Actualizar texto info
+  if(ii){
+    const ultima = fechasCalc.length > 0 ? fechasCalc[fechasCalc.length-1] : primeraFechaReal;
+    const semanas = Math.ceil(fechasCalc.length / 3);
+    ii.innerHTML = '📌 1ª sesión: <strong style="color:#2e7d4f;">' + fmtFecha(primeraFechaReal) + '</strong>'
+      + ' &nbsp;·&nbsp; 🏁 Última: <strong style="color:#2e7d4f;">' + fmtFechaCorta(ultima) + '</strong>'
+      + ' &nbsp;·&nbsp; <span style="color:#888;font-size:0.71rem;">~' + semanas + ' semanas · 3 ses/sem · distribución aleatoria 🎲</span>';
+  }
+
+  renderPlanCalendario();
+  renderPlanConflictos();
+}
+
+function planGetFechaEfectiva(item){
+  return item.override || item.fecha;
+}
+
+function renderPlanCalendario(){
+  const cal = document.getElementById('plan-calendar');
+  if(!cal) return;
+
+  const year  = planMesActual.getFullYear();
+  const month = planMesActual.getMonth();
+  document.getElementById('plan-mes-label').textContent =
+    `${['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'][month]} ${year}`;
+
+  // Días del mes
+  const firstDay = new Date(year, month, 1);
+  const lastDay  = new Date(year, month+1, 0);
+  // Lunes = 0 en nuestra cuadrícula
+  let startDow = firstDay.getDay() - 1;
+  if(startDow < 0) startDow = 6;
+
+  // Mapa de fechas con sesiones asignadas este mes
+  const sesMap = {}; // fecha => item
+  planFechasGeneradas.forEach(item => {
+    const ef = planGetFechaEfectiva(item);
+    sesMap[ef] = item;
+  });
+
+  const DIAS_COLS = ['L','M','X','J','V','S','D'];
+  let html = `<div style="display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;width:100%;">`;
+
+  // Cabecera días
+  DIAS_COLS.forEach((d,i) => {
+    const isWe = i >= 5;
+    html += `<div style="text-align:center;padding:4px 1px;font-size:0.65rem;font-weight:700;color:${isWe?'#c87030':'#555'};text-transform:uppercase;">${d}</div>`;
+  });
+
+  // Celdas vacías al inicio
+  for(let i=0;i<startDow;i++){
+    html += `<div style="aspect-ratio:1/1.1;border-radius:5px;background:#f0f0f0;opacity:0.4;"></div>`;
+  }
+
+  // Primera fecha real generada (para marcar INICIO)
+  const primeraFechaGen = planFechasGeneradas.length > 0 ? planGetFechaEfectiva(planFechasGeneradas[0]) : null;
+
+  // Días del mes
+  for(let d=1;d<=lastDay.getDate();d++){
+    const dt = new Date(year, month, d);
+    const ds = localDateStr(dt);
+    const dow = dt.getDay();
+    const esFinde = dow === 0 || dow === 6;
+    const esFest  = isFestivo(ds);
+    const sesItem = sesMap[ds];
+    const esSesion = !!sesItem;
+    const esMilestone = esSesion && [10,20,30,38].includes(sesItem.sesion);
+    const esHoy = ds === todayStr();
+    const esPrimeraFechaReal = primeraFechaGen && ds === primeraFechaGen;
+
+    // Colores de fondo según tipo
+    let bg, borderColor, textColor;
+    if(esSesion && (esFest || (sesItem.festivo && !sesItem.override))){
+      bg = '#4a1a1a'; borderColor = '#c87030'; textColor = '#f5d5b5';
+    } else if(esMilestone){
+      bg = '#2a2000'; borderColor = '#c8a000'; textColor = '#f0e080';
+    } else if(esSesion){
+      bg = '#0d2e1a'; borderColor = '#2e7d4f'; textColor = '#a0e0b8';
+    } else if(ds === planFechaInicio && !esSesion){
+      bg = '#0a2a1a'; borderColor = '#4adf8f'; textColor = '#80ffb8';
+    } else if(esFest){
+      bg = '#2a1800'; borderColor = '#8a4a00'; textColor = '#d4956a';
+    } else if(esFinde){
+      bg = '#1e1e2e'; borderColor = '#3a3a5a'; textColor = '#7878aa';
+    } else {
+      bg = '#fafafa'; borderColor = esHoy ? '#2e7d4f' : '#e0e0e0'; textColor = '#333';
+    }
+
+    const borderW = (esHoy || esPrimeraFechaReal) ? '2px' : '1px';
+
+    // Badge sesión compacto
+    let sesBadge = '';
+    if(esSesion){
+      const label = esMilestone ? `⭐${sesItem.sesion}` : `S${sesItem.sesion}`;
+      const badgeBg = esMilestone ? '#c8a000' : '#2e7d4f';
+      sesBadge = `<div style="background:${badgeBg};color:white;border-radius:3px;padding:0 3px;font-size:0.52rem;font-weight:700;margin-top:2px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;">${label}</div>`;
+    }
+
+    // Conflicto: solo indicador visual, el input va en el panel de conflictos
+    const conflictoIcon = (esSesion && (esFest || esFinde)) ? `<div style="font-size:0.5rem;color:#f0a040;">⚠️</div>` : '';
+
+    const inicioPin = esPrimeraFechaReal ? `<div style="font-size:0.48rem;color:#4adf8f;font-weight:700;overflow:hidden;white-space:nowrap;line-height:1.1;">📌1ª</div>` : '';
+    const findeIcon = esFinde ? `<div style="font-size:0.55rem;color:#7878aa;">🚫</div>` : '';
+    const festIcon  = esFest  ? `<div style="font-size:0.5rem;color:#e0a060;overflow:hidden;white-space:nowrap;">🎉</div>` : '';
+
+    html += `<div onclick="${esFinde ? `alert('La clínica no trabaja los sábados ni domingos.')` : `planSeleccionarDia('${ds}')`}"
+      title="${esFinde ? 'Fin de semana' : (esFest ? getFestivoName(ds) : fmtFecha(ds))}"
+      style="aspect-ratio:1/1.15;border-radius:5px;background:${bg};border:${borderW} solid ${borderColor};padding:3px;box-sizing:border-box;overflow:hidden;transition:filter 0.1s;cursor:${esFinde?'not-allowed':'pointer'};user-select:none;-webkit-tap-highlight-color:transparent;"
+      onmouseover="this.style.filter='brightness(1.2)'" onmouseout="this.style.filter=''">
+      <div style="font-size:0.75rem;font-weight:700;color:${textColor};line-height:1.1;">${d}</div>
+      ${inicioPin}${findeIcon}${festIcon}${sesBadge}${conflictoIcon}
+    </div>`;
+  }
+
+  // Celdas vacías al final
+  const totalCeldas = startDow + lastDay.getDate();
+  const resto = totalCeldas % 7;
+  if(resto > 0){
+    for(let i=0;i<7-resto;i++){
+      html += `<div style="aspect-ratio:1/1.15;border-radius:5px;background:#f0f0f0;opacity:0.4;"></div>`;
+    }
+  }
+
+  html += `</div>`;
+
+  // Añadir navegación mes siguiente si hay sesiones en meses futuros
+  const mesesConSesiones = [...new Set(planFechasGeneradas.map(item=>planGetFechaEfectiva(item).slice(0,7)))];
+  const mesActualStr = `${year}-${String(month+1).padStart(2,'0')}`;
+  const hayMasMeses = mesesConSesiones.some(m=>m>mesActualStr);
+  const hayMesesAnt = mesesConSesiones.some(m=>m<mesActualStr);
+
+  if(mesesConSesiones.length > 1){
+    html += `<div style="margin-top:10px;display:flex;gap:6px;flex-wrap:wrap;">`;
+    mesesConSesiones.sort().forEach(m=>{
+      const [my,mm] = m.split('-');
+      const nombre = ['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'][parseInt(mm)-1]+' '+my;
+      const esActual = m === mesActualStr;
+      html += `<button onclick="planIrMes('${m}')" style="padding:4px 10px;border-radius:7px;border:1.5px solid ${esActual?'#2e7d4f':'#ccc'};background:${esActual?'#e8f5ee':'white'};color:${esActual?'#1a5c38':'#555'};font-size:0.72rem;font-weight:700;cursor:pointer;">${nombre}</button>`;
+    });
+    html += `</div>`;
+  }
+
+  cal.innerHTML = html;
+}
+
+function renderPlanConflictos(){
+  const box = document.getElementById('plan-conflictos');
+  if(!box) return;
+  const conflictos = planFechasGeneradas.filter(item => {
+    const ef = planGetFechaEfectiva(item);
+    return isFestivo(ef) || isWeekend(ef);
+  });
+  if(!conflictos.length){ box.style.display='none'; return; }
+  box.style.display='block';
+  box.innerHTML = `<div style="background:#2a1400;border:1.5px solid #c87030;border-radius:10px;padding:10px 12px;">
+    <div style="color:#f0a040;font-size:0.72rem;font-weight:700;margin-bottom:8px;">⚠️ ${conflictos.length} sesión${conflictos.length>1?'es':''} en festivo o fin de semana</div>
+    <div style="display:flex;flex-direction:column;gap:5px;max-height:160px;overflow-y:auto;">
+      ${conflictos.map(item=>{
+        const ef = planGetFechaEfectiva(item);
+        const razon = isFestivo(ef)?'🎉 '+getFestivoName(ef):'📅 fin de semana';
+        return `<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:0.72rem;">
+          <span style="background:#c87030;color:white;border-radius:4px;padding:1px 6px;font-weight:700;white-space:nowrap;">Ses.${item.sesion}</span>
+          <span style="color:#d4956a;">${fmtFechaCorta(ef)}</span>
+          <span style="color:#888;font-size:0.68rem;">${razon}</span>
+          <input type="date" data-sesion="${item.sesion}" class="plan-override-input"
+            value="${item.override||item.fecha}"
+            style="flex:1;min-width:120px;padding:3px 6px;border-radius:6px;border:1px solid #c87030;background:#1a0800;color:#f0c070;font-size:0.72rem;font-family:'Lato',sans-serif;"
+            onchange="planSetOverride(${item.sesion},this.value)">
+        </div>`;
+      }).join('')}
+    </div>
+    <div style="color:#888;font-size:0.63rem;margin-top:8px;">✏️ Cambia la fecha en el calendario o aquí arriba antes de programar.</div>
+  </div>`;
+}
+
+function planSetOverride(numSesion, nuevaFecha){
+  const item = planFechasGeneradas.find(i=>i.sesion===numSesion);
+  if(!item) return;
+  item.override = (nuevaFecha && nuevaFecha !== item.fecha) ? nuevaFecha : null;
+  // Sincronizar todos los inputs con este numSesion
+  document.querySelectorAll(`.plan-override-input[data-sesion="${numSesion}"]`).forEach(inp=>{
+    inp.value = item.override || item.fecha;
+  });
+  renderPlanCalendario();
+  renderPlanConflictos();
+}
+
+function planMesCambiar(delta){
+  planMesActual.setMonth(planMesActual.getMonth() + delta);
+  renderPlanCalendario();
+  renderPlanConflictos();
+}
+
+function planIrHoy(){
+  planMesActual = new Date();
+  planMesActual.setDate(1);
+  renderPlanCalendario();
+  renderPlanConflictos();
+}
+
+function planIrMes(mesStr){
+  const [y,m] = mesStr.split('-').map(Number);
+  planMesActual = new Date(y, m-1, 1);
+  renderPlanCalendario();
+  renderPlanConflictos();
+}
+
+function planProgramar(){
+  if(!planPacId || !pacientes[planPacId]) return alert('Selecciona un paciente registrado.\n(Si aún no está registrado, ve a la página de Pacientes para añadirlo)');
+  if(!planFechasGeneradas.length) return alert('Selecciona una fecha de inicio en el calendario y configura los días de sesión.');
+
+  const prof = document.getElementById('plan-profesional').value;
+  const hora = document.getElementById('plan-hora').value;
+  if(!prof) return alert('Agrega un profesional primero.');
+
+  const pacNombre = pacientes[planPacId].nombre;
+  const desde = planFechasGeneradas[0].sesion;
+  const hasta = planFechasGeneradas[planFechasGeneradas.length-1].sesion;
+
+  const restantes = planFechasGeneradas.filter(item=>{
+    const ef = planGetFechaEfectiva(item);
+    return isFestivo(ef)||isWeekend(ef);
+  });
+  if(restantes.length>0){
+    const msg = `⚠️ ${restantes.length} sesión${restantes.length>1?'es':''} siguen en festivo o fin de semana.\n¿Programarlas igualmente?`;
+    if(!confirm(msg)) return;
+  }
+
+  // Detectar si el mismo paciente ya tiene sesiones programadas en esos días
+  const conflictosDuplicado = [];
+  planFechasGeneradas.forEach(item=>{
+    const f = planGetFechaEfectiva(item);
+    const yaExiste = Object.values(planSesiones).some(s => s.pacId === planPacId && s.fecha === f);
+    if(yaExiste) conflictosDuplicado.push(item);
+  });
+  if(conflictosDuplicado.length > 0){
+    const detalles = conflictosDuplicado.map(i=>`  • Ses.${i.sesion} — ${fmtFechaCorta(planGetFechaEfectiva(i))}`).join('\n');
+    const opciones = `\n\nOpciones:\n  1️⃣ Cancela y ajusta los días de sesión (Lun/Mar/Mié/…)\n  2️⃣ Cancela y cambia la fecha de inicio\n  3️⃣ Haz clic en los días conflictivos en el calendario para reasignarlos`;
+    alert(`❌ El paciente "${pacNombre}" ya tiene sesiones programadas en ${conflictosDuplicado.length} día${conflictosDuplicado.length>1?'s':''}:\n${detalles}${opciones}`);
+    return;
+  }
+
+  planFechasGeneradas.forEach(item=>{
+    const f = planGetFechaEfectiva(item);
+    const key = `plan|${f}|${hora}|${uid()}`;
+    planSesiones[key] = {
+      key,
+      pacId: planPacId,
+      nombre: pacNombre,
+      fecha: f,
+      hora,
+      profesional: prof,
+      asistencia: 'pendiente',
+      sesion: item.sesion,
+      esMilestone: [10,20,30,38].includes(item.sesion)
+    };
+  });
+
+  savePlan();
+  const nOverrides = planFechasGeneradas.filter(i=>i.override).length;
+  alert(`✅ ${planFechasGeneradas.length} sesiones programadas para ${pacNombre}\n   Sesiones ${desde} → ${hasta}\n${nOverrides?`   ✏️ ${nOverrides} fecha${nOverrides>1?'s':''} ajustada${nOverrides>1?'s':''} manualmente\n`:''}\n📋 Ver en pestaña "Sesiones Programadas"`);
+
+  // Reset
+  planFechasGeneradas = [];
+  planPacId = null;
+  planFechaInicio = null;
+  document.getElementById('plan-buscar').value = '';
+  document.getElementById('plan-paciente-info').style.display = 'none';
+  document.getElementById('plan-conflictos').style.display = 'none';
+  const _pfi = document.getElementById('plan-fecha-inicio'); if(_pfi) _pfi.value = '';
+  const _pii = document.getElementById('plan-inicio-info'); if(_pii) _pii.textContent = 'Sin fecha de inicio — haz clic en un día del calendario';
+  renderPlanCalendario();
+}
+
+// ══════════════════════════════════════════
+// SESIÓN MANUAL EN PLANIFICADOR
+// ══════════════════════════════════════════
+// Abre/cierra el cuerpo de la tarjeta de paciente (se llama desde avatar, nombre o chevron)
+function planToggleBody(el){
+  const card = el.closest('.hist-patient-card');
+  const body = card.querySelector('.hist-patient-body');
+  const chev = card.querySelector('.hist-chevron');
+  body.classList.toggle('open');
+  if(chev) chev.style.transform = body.classList.contains('open') ? 'rotate(90deg)' : '';
+}
+
+// Abre el modal de sesión manual pre-rellenado con un paciente concreto
+// y filtra el calendario de sesiones programadas a ese paciente
+function smAbrirConPaciente(pacId){
+  // 1. Filtrar el calendario al paciente
+  const selPac = document.getElementById('planses-filtro-pac');
+  if(selPac){ selPac.value = pacId; planRenderSesCalendario(); planRenderSesiones(); }
+
+  // 2. Abrir el modal con el paciente pre-rellenado
+  smAbrir(pacId);
+}
+
+function smAbrir(pacIdPreset){
+  // Prepara selects
+  populateHora('sm-hora');
+  populateProfsFisio('sm-profesional');
+  // Reset campos base
+  document.getElementById('sm-buscar').value = '';
+  document.getElementById('sm-pac-id').value = '';
+  document.getElementById('sm-paciente-info').style.display = 'none';
+  document.getElementById('sm-fecha').value = todayStr();
+  document.getElementById('sm-festivo-warn').style.display = 'none';
+  document.getElementById('sm-sesion').value = 1;
+  document.getElementById('sm-ac-list').classList.remove('open');
+
+  // Si viene con paciente preset, rellenarlo automáticamente
+  if(pacIdPreset && pacientes[pacIdPreset]){
+    smSeleccionarPac(pacIdPreset);
+  }
+
+  document.getElementById('modal-sesion-manual').classList.add('open');
+}
+
+function smAcBuscar(){
+  const q = (document.getElementById('sm-buscar').value||'').toLowerCase().trim();
+  const list = document.getElementById('sm-ac-list');
+  if(!q){ list.classList.remove('open'); return; }
+  const matches = Object.values(pacientes).filter(p=>p.nombre.toLowerCase().includes(q)).slice(0,8);
+  if(!matches.length){ list.classList.remove('open'); return; }
+  list.innerHTML = matches.map(p=>`
+    <div class="autocomplete-item" onclick="smSeleccionarPac('${p.id}')">
+      <div>
+        <div class="ac-name">🌸 ${p.nombre}</div>
+        <div class="ac-sub">${p.dni?'DNI: '+p.dni+' · ':''}${p.telefono?'📞 '+p.telefono:''}</div>
+      </div>
+    </div>`).join('');
+  list.classList.add('open');
+}
+
+function smSeleccionarPac(id){
+  document.getElementById('sm-pac-id').value = id;
+  const p = pacientes[id];
+  document.getElementById('sm-buscar').value = p.nombre;
+  document.getElementById('sm-ac-list').classList.remove('open');
+  const info = document.getElementById('sm-paciente-info');
+  info.style.display = 'block';
+  info.innerHTML = `<strong>${p.nombre}</strong>${p.dni?' · DNI: '+p.dni:''}${p.telefono?' · 📞 '+p.telefono:''}`;
+  // Sugerir siguiente número de sesión para este paciente
+  const sesExistentes = Object.values(planSesiones).filter(s=>s.pacId===id).map(s=>s.sesion);
+  const siguiente = sesExistentes.length ? Math.max(...sesExistentes)+1 : 1;
+  document.getElementById('sm-sesion').value = siguiente;
+}
+
+function smCheckFestivo(){
+  const fecha = document.getElementById('sm-fecha').value;
+  const warn = document.getElementById('sm-festivo-warn');
+  if(fecha && isFestivo(fecha)){
+    warn.style.display = 'block';
+    warn.textContent = '⚠️ Ese día es festivo ('+getFestivoName(fecha)+'). Puedes igualmente guardarlo si es necesario.';
+  } else {
+    warn.style.display = 'none';
+  }
+}
+
+function smGuardar(){
+  const pacId = document.getElementById('sm-pac-id').value;
+  if(!pacId || !pacientes[pacId]) return alert('Selecciona un paciente válido.');
+  const fecha = document.getElementById('sm-fecha').value;
+  if(!fecha) return alert('Selecciona una fecha.');
+  const hora = document.getElementById('sm-hora').value;
+  const prof = document.getElementById('sm-profesional').value;
+  if(!prof) return alert('Selecciona un profesional.');
+  const numSesion = parseInt(document.getElementById('sm-sesion').value)||1;
+  const pacNombre = pacientes[pacId].nombre;
+
+  // Comprobar si ya existe sesión del mismo paciente ese día
+  const yaExiste = Object.values(planSesiones).some(s=>s.pacId===pacId && s.fecha===fecha);
+  if(yaExiste){
+    if(!confirm(`⚠️ "${pacNombre}" ya tiene una sesión el ${fmtFechaCorta(fecha)}.\n¿Añadir igualmente?`)) return;
+  }
+
+  // Comprobar límite de 3 sesiones/semana para sesión manual
+  const lunesManual = getLuneSemana(fecha);
+  const domManual   = localDateStr(new Date(new Date(lunesManual+'T00:00:00').setDate(new Date(lunesManual+'T00:00:00').getDate()+6)));
+  const sesionesSemana = Object.values(planSesiones).filter(s =>
+    s.pacId === pacId && s.fecha >= lunesManual && s.fecha <= domManual
+  );
+  if(sesionesSemana.length >= 3){
+    const listaFechas = sesionesSemana.map(s=>`  • ${fmtFechaCorta(s.fecha)} (Ses.${s.sesion})`).join('\n');
+    if(!confirm(
+      `⚠️ OCASIÓN ESPECIAL — ${pacNombre}\n\n` +
+      `Ya tiene ${sesionesSemana.length} sesión${sesionesSemana.length>1?'es':''} la semana del ${fmtFechaCorta(lunesManual)}:\n${listaFechas}\n\n` +
+      `El límite recomendado es 3 sesiones/semana. Esta sesión manual lo supera.\n` +
+      `¿Confirmar igualmente como ocasión especial?`
+    )) return;
+  }
+
+  const key = `plan|${fecha}|${hora}|${uid()}`;
+  planSesiones[key] = {
+    key,
+    pacId,
+    nombre: pacNombre,
+    fecha,
+    hora,
+    profesional: prof,
+    asistencia: 'pendiente',
+    sesion: numSesion,
+    esMilestone: [10,20,30,38].includes(numSesion),
+    manual: true
+  };
+  savePlan();
+  cerrarModal('modal-sesion-manual');
+  planShowTab('registro');
+  planRenderSesiones();
+  planRenderSesCalendario();
+  planFillMesFiltro();
+  alert(`✅ Sesión ${numSesion} de "${pacNombre}" añadida el ${fmtFechaCorta(fecha)}.`);
+}
+
+populateHora('med-hora');
+populateHora('fisio-hora');
+populateHora('ef-hora');
+renderProfesionales();
+renderListaFestivos();
+renderListaPacientes();
+irHoyMed();
+irHoyFisio();
+document.getElementById('med-fecha').value=todayStr();
+document.getElementById('fisio-fecha').value=todayStr();
+document.getElementById('fisio-fecha').addEventListener('change', previewFisio);
+// Inicializar estado de días semana (L/M/V marcados por defecto → deshabilitar otros)
+syncDiasSemana(null);
+</script>
+</body>
+</html>
